@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const logs = (await getCollection('devlog')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+---
+
+<BaseLayout
+  title={`Dev Log — ${SITE.brand}`}
+  description="서비스 출시 이후의 트러블슈팅, 아키텍처 개선, 사용자 피드백 반영 개발 기록"
+>
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">DEV LOG</span>
+      <h1 class="page-title">개발 및 개선 기록</h1>
+      <p class="page-lead">
+        프로젝트를 만들고 운영하는 과정에서 마주친 문제와 해결 방법, 설계 의사결정을
+        짧고 명확하게 기록합니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container log-stack">
+      {
+        logs.map((entry) => (
+          <a href={`/devlog/${entry.id}`} class="log-card card card-interactive">
+            <div class="log-top">
+              <time datetime={entry.data.date}>{entry.data.date}</time>
+              <span class="project-badge">{entry.data.project}</span>
+            </div>
+            <h2>{entry.data.title}</h2>
+            <p>{entry.data.summary}</p>
+            <div class="log-tags">
+              {entry.data.tags.map((t) => (
+                <span class="chip">#{t}</span>
+              ))}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .log-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 840px;
+  }
+
+  .log-card {
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .log-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .log-top time {
+    color: var(--ink-muted);
+  }
+
+  .project-badge {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .log-card h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
+  .log-card p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.95rem;
+  }
+
+  .log-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+</style>

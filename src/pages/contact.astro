@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`Contact — ${SITE.brand}`}
+  description="장성환(SabiAsagi · Studio 쾁쾁) 이메일, GitHub, 라이브 서비스 연락처"
+>
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">CONTACT</span>
+      <h1 class="page-title">연락 및 채널</h1>
+      <p class="page-lead">
+        프로젝트 협업, 게임·웹 개발 관련 교류, 채용 및 산학 문의는 이메일이나 GitHub를 통해
+        편하게 연락해 주세요.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2 contact-grid">
+      <div class="card contact-card">
+        <span class="eyebrow">EMAIL</span>
+        <h2>공식 이메일</h2>
+        <p>가장 빠르게 확인할 수 있는 연락 창구입니다.</p>
+        <div class="email-box">
+          <code id="email-text">{SITE.email}</code>
+          <button type="button" id="copy-email" class="btn btn-secondary">
+            복사
+          </button>
+        </div>
+        <a href={`mailto:${SITE.email}`} class="btn btn-accent">메일 앱으로 열기 ↗</a>
+      </div>
+
+      <div class="card contact-card">
+        <span class="eyebrow">GITHUB & STUDIO</span>
+        <h2>개발 채널</h2>
+        <p>공개 포트폴리오 저장소와 Studio 쾁쾁 조직 계정을 운영합니다.</p>
+        <div class="channel-list">
+          <a
+            href={SITE.githubPersonal}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="channel-row"
+          >
+            <div>
+              <strong>개인 GitHub</strong>
+              <span>github.com/SabiAsagi</span>
+            </div>
+            <span>↗</span>
+          </a>
+          <a
+            href={SITE.githubStudio}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="channel-row"
+          >
+            <div>
+              <strong>Studio 쾁쾁</strong>
+              <span>github.com/Studio-QwapQwap</span>
+            </div>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card contact-card contact-wide">
+        <span class="eyebrow">LIVE SERVICES</span>
+        <h2>바로 체험할 수 있는 라이브 서비스</h2>
+        <div class="live-grid">
+          <a
+            href="https://not-out.studio-qwapqwap.workers.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="channel-row"
+          >
+            <div>
+              <strong>⚾ 낫아웃 (Not Out)</strong>
+              <span>고교 선수 육성 & KBO 기반 구단 운영 시뮬레이션</span>
+            </div>
+            <span>체험 ↗</span>
+          </a>
+          <a
+            href="https://gamejachwi.studio-qwapqwap.workers.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="channel-row"
+          >
+            <div>
+              <strong>🕹️ 겜자취 (GameJachwi)</strong>
+              <span>게임 정보 아카이브 및 개인 게임 컬렉션 플랫폼</span>
+            </div>
+            <span>체험 ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('copy-email');
+    const text = document.getElementById('email-text')?.textContent?.trim();
+    btn?.addEventListener('click', async () => {
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '복사됨 ✓';
+        setTimeout(() => {
+          btn.textContent = '복사';
+        }, 1800);
+      } catch {
+        btn.textContent = text;
+      }
+    });
+  })();
+</script>
+
+<style>
+  .contact-card {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-wide {
+    grid-column: 1 / -1;
+  }
+
+  .contact-card h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.38rem;
+  }
+
+  .contact-card p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.94rem;
+  }
+
+  .email-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px 10px 16px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+
+  .email-box code {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    word-break: break-all;
+  }
+
+  .channel-list,
+  .live-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .live-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .channel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    transition: border-color 0.15s ease;
+  }
+
+  .channel-row:hover {
+    border-color: var(--accent);
+  }
+
+  .channel-row strong {
+    display: block;
+    font-size: 0.96rem;
+    margin-bottom: 2px;
+  }
+
+  .channel-row span {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .channel-row > span {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 720px) {
+    .live-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+{
+  "name": "sabiasagi-github-io",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SABI.DEV — Software Developer & Game Creator Portfolio (장성환 · Studio 쾁쾁)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.7.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3"
+  }
+}

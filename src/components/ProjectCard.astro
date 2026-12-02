@@ -1,0 +1,323 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORY_META, STATUS_META } from '../data/site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  featuredIndex?: string;
+}
+
+const { project, featuredIndex } = Astro.props;
+const { data, id } = project;
+const category = CATEGORY_META[data.category];
+const status = STATUS_META[data.status];
+const href = `/projects/${id}`;
+---
+
+<article
+  class="project-card card card-interactive"
+  data-category={data.category}
+  data-status={data.status}
+>
+  <a href={href} class="card-cover-link" aria-label={`${data.title} 상세 보기`}>
+    {
+      data.cover && data.coverStyle === 'photo' ? (
+        <div class="cover-frame cover-photo">
+          <img src={data.cover} alt={`${data.title} 대표 이미지`} loading="lazy" />
+          <div class="cover-scrim" />
+          {featuredIndex && <span class="cover-index">{featuredIndex}</span>}
+        </div>
+      ) : data.cover && data.coverStyle === 'brand' ? (
+        <div class="cover-frame cover-brand" style={`--card-accent: ${data.accent};`}>
+          <img
+            src={data.cover}
+            alt={`${data.title} 로고`}
+            class="brand-light"
+            loading="lazy"
+          />
+          {data.coverDark && (
+            <img
+              src={data.coverDark}
+              alt={`${data.title} 로고`}
+              class="brand-dark"
+              loading="lazy"
+            />
+          )}
+          {featuredIndex && <span class="cover-index">{featuredIndex}</span>}
+        </div>
+      ) : (
+        <div class="cover-frame cover-poster" style={`--card-accent: ${data.accent};`}>
+          <div class="poster-grid" aria-hidden="true" />
+          <div class="poster-meta">
+            <span class="poster-cat">{category.label.toUpperCase()}</span>
+            <span class="poster-mono">{data.monogram}</span>
+          </div>
+          <div class="poster-title">{data.englishTitle || data.title}</div>
+          {featuredIndex && <span class="cover-index">{featuredIndex}</span>}
+        </div>
+      )
+    }
+  </a>
+
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="cat-label">{category.label}</span>
+      <span class={`badge status-${status.tone}`}>
+        <span class="badge-dot" aria-hidden="true"></span>
+        {status.label}
+      </span>
+    </div>
+
+    {
+      data.featuredTag && featuredIndex && (
+        <div class="featured-kicker">{data.featuredTag}</div>
+      )
+    }
+
+    <h3 class="card-title">
+      <a href={href}>{data.title}</a>
+    </h3>
+
+    <p class="card-summary">{data.summary}</p>
+
+    <div class="card-stack">
+      {data.stack.slice(0, 4).map((tech) => <span class="chip">{tech}</span>)}
+    </div>
+
+    <div class="card-footer">
+      <a href={href} class="text-link">상세 보기 →</a>
+      {
+        data.demoUrl && (
+          <a
+            href={data.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="demo-pill"
+          >
+            Live ↗
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .card-cover-link {
+    display: block;
+    position: relative;
+  }
+
+  .cover-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cover-photo {
+    background: #10151f;
+  }
+
+  .cover-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .project-card:hover .cover-photo img {
+    transform: scale(1.03);
+  }
+
+  .cover-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(12, 15, 20, 0.04) 40%, rgba(12, 15, 20, 0.45) 100%);
+    pointer-events: none;
+  }
+
+  .cover-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    background:
+      radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--card-accent) 18%, transparent), transparent 60%),
+      var(--bg-subtle);
+  }
+
+  .cover-brand img {
+    max-width: 72%;
+    max-height: 62%;
+    object-fit: contain;
+  }
+
+  .cover-brand .brand-dark {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .cover-brand .brand-light {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .cover-brand .brand-dark {
+    display: block;
+  }
+
+  .cover-poster {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--card-accent) 24%, transparent), transparent 55%),
+      linear-gradient(145deg, #121722 0%, #192130 100%);
+    color: #f2f1ec;
+  }
+
+  .poster-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  .poster-meta {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: rgba(242, 241, 236, 0.65);
+  }
+
+  .poster-mono {
+    padding: 2px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .poster-title {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .cover-index {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(12, 15, 20, 0.78);
+    color: #f2f1ec;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(6px);
+  }
+
+  .card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .cat-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .featured-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .card-title {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 1.22rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .card-title a:hover {
+    color: var(--accent);
+  }
+
+  .card-summary {
+    margin: 0 0 16px;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+  }
+
+  .card-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .card-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .demo-pill {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .demo-pill:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+</style>

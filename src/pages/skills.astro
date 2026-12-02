@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { SKILL_GROUPS } from '../data/skills';
+---
+
+<BaseLayout
+  title={`Skills — ${SITE.brand}`}
+  description="기술 스택을 나열하는 대신 실제 프로젝트에 적용한 맥락과 결과물로 정리한 기술 역량"
+>
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">SKILLS & USAGE</span>
+      <h1 class="page-title">기술 스택과 실제 활용 사례</h1>
+      <p class="page-lead">
+        단순히 배지를 나열하기보다, 각 기술을 어떤 프로젝트에서 어떤 문제를 해결하는 데
+        직접 사용했는지 연결해 정리했습니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container groups">
+      {
+        SKILL_GROUPS.map((group) => (
+          <div class="skill-group">
+            <div class="group-head">
+              <h2>{group.title}</h2>
+              <p>{group.subtitle}</p>
+            </div>
+
+            <div class="grid-2">
+              {group.items.map((item) => (
+                <article class="skill-card card">
+                  <div class="skill-top">
+                    <h3>{item.name}</h3>
+                    <span class="skill-level">{item.level}</span>
+                  </div>
+                  <p class="skill-summary">{item.summary}</p>
+                  <div class="skill-projects">
+                    <span class="used-in">적용 프로젝트</span>
+                    <div class="used-links">
+                      {item.projects.map((p) => (
+                        <a href={`/projects/${p.slug}`} class="project-pill">
+                          {p.title} →
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .groups {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+  }
+
+  .group-head {
+    margin-bottom: 20px;
+  }
+
+  .group-head h2 {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 1.48rem;
+    letter-spacing: -0.02em;
+  }
+
+  .group-head p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.95rem;
+  }
+
+  .skill-card {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .skill-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .skill-top h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+
+  .skill-level {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .skill-summary {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    line-height: 1.62;
+  }
+
+  .skill-projects {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .used-in {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .used-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .project-pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .project-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>

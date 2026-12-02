@@ -1,0 +1,244 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import {
+  CATEGORY_META,
+  CATEGORY_ORDER,
+  SITE,
+  STATUS_META,
+  STATUS_ORDER,
+} from '../../data/site';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title={`Projects — ${SITE.brand}`}
+  description="게임, 웹 서비스, AI·IoT, 대학 팀 프로젝트, 기획 아카이브까지 장성환(SabiAsagi)의 전체 프로젝트 목록"
+>
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">PROJECTS</span>
+      <h1 class="page-title">전체 프로젝트</h1>
+      <p class="page-lead">
+        카테고리와 개발 진행 상태를 분리해 정리했습니다. 실제 출시된 라이브 서비스부터
+        개발 중인 게임, 대학 팀 프로젝트, 공개 가능한 기획 아카이브까지 탐색할 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="filter-panel card">
+        <div class="filter-group">
+          <span class="filter-label">CATEGORY</span>
+          <div class="filter-chips" role="group" aria-label="카테고리 필터">
+            <button type="button" class="filter-btn active" data-filter-cat="all">
+              All ({projects.length})
+            </button>
+            {
+              CATEGORY_ORDER.map((cat) => {
+                const count = projects.filter((p) => p.data.category === cat).length;
+                return (
+                  <button type="button" class="filter-btn" data-filter-cat={cat}>
+                    {CATEGORY_META[cat].label} ({count})
+                  </button>
+                );
+              })
+            }
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">STATUS</span>
+          <div class="filter-chips" role="group" aria-label="상태 필터">
+            <button type="button" class="filter-btn active" data-filter-status="all">
+              All
+            </button>
+            {
+              STATUS_ORDER.map((st) => (
+                <button type="button" class="filter-btn" data-filter-status={st}>
+                  {STATUS_META[st].label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="filter-summary">
+          표시 중: <strong id="visible-count">{projects.length}</strong> / {projects.length} 프로젝트
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid-3 projects-grid">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+
+      <div id="empty-state" class="empty-state card" hidden>
+        <p>선택한 카테고리와 상태 조건에 맞는 프로젝트가 없습니다.</p>
+        <button type="button" id="reset-filters" class="btn btn-secondary">
+          필터 초기화
+        </button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const catBtns = Array.from(document.querySelectorAll('[data-filter-cat]'));
+    const statusBtns = Array.from(document.querySelectorAll('[data-filter-status]'));
+    const cards = Array.from(document.querySelectorAll('#projects-grid > article'));
+    const countEl = document.getElementById('visible-count');
+    const emptyEl = document.getElementById('empty-state');
+    const resetBtn = document.getElementById('reset-filters');
+
+    let selectedCat = 'all';
+    let selectedStatus = 'all';
+
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get('category');
+    const initialStatus = params.get('status');
+    if (initialCat && catBtns.some((b) => b.dataset.filterCat === initialCat)) {
+      selectedCat = initialCat;
+    }
+    if (initialStatus && statusBtns.some((b) => b.dataset.filterStatus === initialStatus)) {
+      selectedStatus = initialStatus;
+    }
+
+    function render() {
+      catBtns.forEach((b) =>
+        b.classList.toggle('active', b.dataset.filterCat === selectedCat)
+      );
+      statusBtns.forEach((b) =>
+        b.classList.toggle('active', b.dataset.filterStatus === selectedStatus)
+      );
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchCat = selectedCat === 'all' || card.dataset.category === selectedCat;
+        const matchStatus =
+          selectedStatus === 'all' || card.dataset.status === selectedStatus;
+        const show = matchCat && matchStatus;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.hidden = visible > 0;
+
+      const nextParams = new URLSearchParams();
+      if (selectedCat !== 'all') nextParams.set('category', selectedCat);
+      if (selectedStatus !== 'all') nextParams.set('status', selectedStatus);
+      const qs = nextParams.toString();
+      const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      window.history.replaceState(null, '', nextUrl);
+    }
+
+    catBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        selectedCat = btn.dataset.filterCat || 'all';
+        render();
+      })
+    );
+
+    statusBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        selectedStatus = btn.dataset.filterStatus || 'all';
+        render();
+      })
+    );
+
+    resetBtn?.addEventListener('click', () => {
+      selectedCat = 'all';
+      selectedStatus = 'all';
+      render();
+    });
+
+    render();
+  })();
+</script>
+
+<style>
+  .filter-panel {
+    padding: 20px 22px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    min-width: 78px;
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink-secondary);
+    font-size: 0.84rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    font-weight: 600;
+  }
+
+  .filter-summary {
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .filter-summary strong {
+    color: var(--ink);
+  }
+
+  .projects-grid article[hidden] {
+    display: none;
+  }
+
+  .empty-state {
+    margin-top: 24px;
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--ink-secondary);
+  }
+
+  .empty-state p {
+    margin: 0 0 16px;
+  }
+</style>

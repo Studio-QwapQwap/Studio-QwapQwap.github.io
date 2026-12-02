@@ -1,0 +1,64 @@
+---
+import { SITE } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <div class="footer-brand">{SITE.brand}</div>
+      <p class="footer-copy">© 2026 {SITE.handle} · {SITE.studioEn}</p>
+    </div>
+
+    <div class="footer-links">
+      <a href={SITE.githubPersonal} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={SITE.githubStudio} target="_blank" rel="noopener noreferrer">{SITE.studio}</a>
+      <a href={`mailto:${SITE.email}`}>Email</a>
+      <a href="/projects">Projects</a>
+      <a href="/devlog">Dev Log</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-subtle);
+    padding: 36px 0;
+    margin-top: 40px;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-copy {
+    margin: 4px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+
+  .footer-links a:hover {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`About — ${SITE.brand}`}
+  description="소프트웨어 개발자이자 게임 제작자 장성환(SabiAsagi · Studio 쾁쾁)의 개발 철학과 활동 소개"
+>
+  <section class="page-header">
+    <div class="container">
+      <span class="eyebrow">ABOUT</span>
+      <h1 class="page-title">문제를 발견하고, 직접 만들고, 출시해서 개선합니다.</h1>
+      <p class="page-lead">
+        안녕하세요, 동서대학교 소프트웨어전공 재학 중이며 인디 개발 스튜디오
+        <strong>{SITE.studio}</strong>을 운영하고 있는 <strong>{SITE.author} ({SITE.handle})</strong>입니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="prose">
+        <h2>개발 방향</h2>
+        <p>
+          단순히 기술을 나열하기보다 <strong>실제로 동작하고 사람들이 써 볼 수 있는 결과물</strong>을 만드는 데 집중합니다.
+          좋아하는 장르인 야구 시뮬레이션과 미스터리 게임은 물론, 레트로 게임 아카이브 플랫폼,
+          실제 출장 뷔페 현장 경험에서 출발한 케이터링 운영 시스템, 파충류 사육장을 위한 AIoT 모니터링까지
+          직접 부딪힌 문제와 관심사를 소프트웨어로 풀어내고 있습니다.
+        </p>
+        <p>
+          출시 이후를 더 중요하게 생각합니다. 《낫아웃》에서는 플레이 타임·D1/D7 재방문율 텔레메트리와
+          서버 HMAC-SHA256 기반 <code>.notout</code> 세이브 무결성 검증을 도입했고,
+          《겜자취》에서는 사용자 피드백을 반영해 정보 추가/수정 건의 흐름과 프로필 공개 범위 보안을 고도화했습니다.
+        </p>
+
+        <h2>Studio 쾁쾁과 포트폴리오 운영 구조</h2>
+        <p>
+          이 홈페이지는 일회성 제출용 문서가 아니라, 학업부터 개인 프로젝트와 창업 활동까지 장기적으로 축적하는
+          <strong>개인 개발자 홈페이지이자 Studio 쾁쾁의 공개 쇼케이스</strong>입니다.
+        </p>
+        <ul>
+          <li><strong>개인 GitHub (SabiAsagi)</strong> — 개발자 소개, 공개 포트폴리오, GitHub Pages 웹사이트 운영</li>
+          <li><strong>Studio 쾁쾁 (Studio-QwapQwap)</strong> — 실제 서비스 및 게임 개발 저장소 운영 (핵심 소스 비공개 유지)</li>
+          <li><strong>라이브 서비스</strong> — Cloudflare Workers 기반으로 브라우저에서 바로 체험 가능한 결과물 제공</li>
+          <li><strong>내부 기획 문서 (Notion)</strong> — 사업 전략과 미공개 기획은 내부에서 관리하고, 공개 가능한 성과만 포트폴리오에 정리</li>
+        </ul>
+
+        <h2>관심 분야</h2>
+        <ul>
+          <li><strong>게임 시스템 및 시뮬레이션 설계</strong> — 성장 곡선·리그 경제·물리/추리 루프 모델링과 밸런싱</li>
+          <li><strong>풀스택 웹 서비스 & 엣지 인프라</strong> — TypeScript, React/Next.js, Cloudflare Workers/D1, PostgreSQL/Supabase</li>
+          <li><strong>현장 도메인 문제 해결</strong> — 오프라인 PWA, 역할 기반 권한 제어, 업무 자동화</li>
+          <li><strong>AI & IoT 융합</strong> — 하드웨어 제약을 소프트웨어·온디바이스 AI로 보완하는 실용적 시스템</li>
+        </ul>
+      </div>
+
+      <aside class="about-side">
+        <div class="card profile-card">
+          <div class="profile-head">
+            <img
+              src="/images/brand/studio-qwapqwap.png"
+              alt="Studio 쾁쾁 로고"
+              class="profile-logo"
+            />
+            <div>
+              <div class="profile-name">{SITE.author}</div>
+              <div class="profile-handle">@{SITE.handle}</div>
+            </div>
+          </div>
+
+          <dl class="profile-meta">
+            <div>
+              <dt>소속</dt>
+              <dd>동서대학교 소프트웨어전공</dd>
+            </div>
+            <div>
+              <dt>스튜디오</dt>
+              <dd>{SITE.studio} ({SITE.studioEn})</dd>
+            </div>
+            <div>
+              <dt>주력 분야</dt>
+              <dd>Full-Stack Web · Indie Game · AIoT</dd>
+            </div>
+            <div>
+              <dt>이메일</dt>
+              <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+            </div>
+          </dl>
+
+          <div class="profile-links">
+            <a href="/projects" class="btn btn-primary">프로젝트 둘러보기</a>
+            <a href="/skills" class="btn btn-secondary">기술 스택 & 활용 사례</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.75fr);
+    gap: 44px;
+    align-items: start;
+  }
+
+  .profile-card {
+    padding: 24px;
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .profile-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .profile-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    object-fit: cover;
+  }
+
+  .profile-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .profile-handle {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .profile-meta {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .profile-meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+
+  .profile-meta dd {
+    margin: 0;
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: var(--ink);
+    word-break: break-all;
+  }
+
+  .profile-meta a {
+    color: var(--accent);
+  }
+
+  .profile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  @media (max-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+      position: static;
+    }
+  }
+</style>
