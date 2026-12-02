@@ -11,7 +11,7 @@ export const SITE = {
   role: 'SOFTWARE DEVELOPER & GAME CREATOR',
   headline: '아이디어를 실제 서비스로.',
   email: 'studio.qwapqwap@gmail.com',
-  githubPersonal: 'https://github.com/Studio-QwapQwap',
+  githubMain: 'https://github.com/Studio-QwapQwap',
   githubStudio: 'https://github.com/Studio-QwapQwap',
   siteUrl: 'https://studio-qwapqwap.github.io',
 } as const;
