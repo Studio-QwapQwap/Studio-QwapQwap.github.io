@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/images/brand/studio-qwapqwap-logo.jpg" width="148" alt="스튜디오 쾁쾁 로고" />
+
 # 스튜디오 쾁쾁 (Studio QwapQwap)
 
 **Software & Indie Game Studio**
