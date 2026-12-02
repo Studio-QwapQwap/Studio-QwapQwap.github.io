@@ -10,7 +10,7 @@ featuredOrder: 1
 featuredTag: '01 · 실제 출시 및 운영'
 order: 1
 period: '2025 — 현재 (v2.51.4 운영 중)'
-team: '개인 개발 · Studio 쾁쾁'
+team: '개인 개발 · 스튜디오 쾁쾁'
 roles:
   - '게임 시스템·밸런스 설계'
   - '프런트엔드·시뮬레이션 엔진 개발'
@@ -71,4 +71,4 @@ demoUrl: 'https://not-out.studio-qwapqwap.workers.dev/#/'
 ## 7. 시연 및 참고 링크
 
 - 라이브 서비스: [낫아웃 바로 플레이하기](https://not-out.studio-qwapqwap.workers.dev/#/)
-- 소스코드: Studio 쾁쾁 비공개 저장소에서 관리 중 (출시 서비스 보호 목적)
+- 소스코드: 스튜디오 쾁쾁 비공개 저장소에서 관리 중 (출시 서비스 보호 목적)

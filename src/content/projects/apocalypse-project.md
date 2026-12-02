@@ -8,7 +8,7 @@ status: 'planning'
 featured: false
 order: 6
 period: '2026 — 초기 기획'
-team: '개인 기획 · Studio 쾁쾁'
+team: '개인 기획 · 스튜디오 쾁쾁'
 roles:
   - '세계관 · 시간선 인과 구조 기획'
   - '생존 · 탐색 루프 초안 설계'

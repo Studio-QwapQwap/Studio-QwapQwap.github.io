@@ -8,7 +8,7 @@ status: 'planning'
 featured: false
 order: 9
 period: '2026 — 기획 · 설계'
-team: '개인 기획 · Studio 쾁쾁'
+team: '개인 기획 · 스튜디오 쾁쾁'
 roles:
   - '서비스 콘셉트 · 페르소나 구조 설계'
   - '개인화 메모리 · 워크플로우 기획'

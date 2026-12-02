@@ -8,7 +8,7 @@ status: 'planning'
 featured: false
 order: 13
 period: '상시 업데이트'
-team: '개인 아카이브 · Studio 쾁쾁'
+team: '개인 아카이브 · 스튜디오 쾁쾁'
 roles:
   - '문제 발견 · 아이디어 구조화'
   - '핵심 메커니즘 · MVP 범위 정의'
