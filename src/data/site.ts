@@ -2,7 +2,7 @@ export const SITE = {
   brand: '스튜디오 쾁쾁',
   title: '스튜디오 쾁쾁 — Software & Indie Game Studio',
   description:
-    '아이디어를 실제 서비스로. 소프트웨어와 인디 게임을 기획·개발·출시·운영하는 스튜디오 쾁쾁(Studio QwapQwap)의 포트폴리오와 개발 기록.',
+    '호기심을 물어와 새로운 가능성을 만듭니다. 소프트웨어와 인디 게임을 기획·개발·출시·운영하는 스튜디오 쾁쾁(Studio QwapQwap)의 포트폴리오와 개발 기록.',
   author: '스튜디오 쾁쾁',
   handle: 'Studio-QwapQwap',
   studio: '스튜디오 쾁쾁',

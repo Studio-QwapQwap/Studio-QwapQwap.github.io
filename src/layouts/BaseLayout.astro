@@ -13,7 +13,7 @@ interface Props {
 const {
   title = SITE.title,
   description = SITE.description,
-  ogImage = '/images/projects/not-out-banner.png',
+  ogImage = '/images/brand/og-card.png',
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, SITE.siteUrl).toString();
@@ -36,6 +36,9 @@ const fullOgImage = new URL(ogImage, SITE.siteUrl).toString();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={fullOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="스튜디오 쾁쾁 (Studio QwapQwap) — 호기심을 물어와 새로운 가능성을 만듭니다." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
