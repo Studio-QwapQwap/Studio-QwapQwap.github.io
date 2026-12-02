@@ -11,9 +11,9 @@ export const SITE = {
   role: 'SOFTWARE DEVELOPER & GAME CREATOR',
   headline: '아이디어를 실제 서비스로.',
   email: 'studio.qwapqwap@gmail.com',
-  githubPersonal: 'https://github.com/SabiAsagi',
+  githubMain: 'https://github.com/Studio-QwapQwap',
   githubStudio: 'https://github.com/Studio-QwapQwap',
-  siteUrl: 'https://sabiasagi.github.io',
+  siteUrl: 'https://studio-qwapqwap.github.io',
 } as const;
 
 export const NAV_ITEMS = [
