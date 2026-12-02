@@ -1,0 +1,437 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORY_META, SITE, STATUS_META } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prevProject: index > 0 ? projects[index - 1] : null,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const { Content } = await render(project);
+const { data } = project;
+const category = CATEGORY_META[data.category];
+const status = STATUS_META[data.status];
+---
+
+<BaseLayout
+  title={`${data.title} — Projects | ${SITE.brand}`}
+  description={data.summary}
+  ogImage={data.coverStyle === 'photo' && data.cover ? data.cover : undefined}
+>
+  <article>
+    <header class="detail-hero">
+      <div class="container">
+        <a href="/projects" class="back-link">← 전체 프로젝트로 돌아가기</a>
+
+        <div class="detail-badges">
+          <span class="chip">{category.label}</span>
+          <span class={`badge status-${status.tone}`}>
+            <span class="badge-dot" aria-hidden="true"></span>
+            {status.label} · {status.ko}
+          </span>
+        </div>
+
+        <h1 class="detail-title">{data.title}</h1>
+        <p class="detail-subtitle">{data.subtitle}</p>
+
+        <div class="detail-actions">
+          {
+            data.demoUrl && (
+              <a
+                href={data.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-accent"
+              >
+                라이브 서비스 체험 ↗
+              </a>
+            )
+          }
+          {
+            data.repoUrl && (
+              <a
+                href={data.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                GitHub 저장소 ↗
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </header>
+
+    <div class="container detail-layout">
+      <div class="detail-main">
+        {
+          data.cover && data.coverStyle === 'photo' && (
+            <figure class="detail-cover card">
+              <img src={data.cover} alt={`${data.title} 대표 화면`} />
+            </figure>
+          )
+        }
+        {
+          data.cover && data.coverStyle === 'brand' && (
+            <figure class="detail-cover detail-cover-brand card" style={`--card-accent: ${data.accent};`}>
+              <img src={data.cover} alt={`${data.title} 로고`} class="brand-light" />
+              {data.coverDark && (
+                <img src={data.coverDark} alt={`${data.title} 로고`} class="brand-dark" />
+              )}
+            </figure>
+          )
+        }
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          data.screenshots.length > 0 && (
+            <section class="gallery-section">
+              <h2 class="gallery-heading">스크린샷 갤러리</h2>
+              <div class="gallery-grid">
+                {data.screenshots.map((shot) => (
+                  <figure class="shot-card card">
+                    <img src={shot.src} alt={shot.caption} loading="lazy" />
+                    <figcaption>{shot.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        <nav class="project-nav" aria-label="이전/다음 프로젝트">
+          {
+            prevProject ? (
+              <a href={`/projects/${prevProject.id}`} class="nav-card card card-interactive">
+                <span class="nav-dir">← 이전 프로젝트</span>
+                <span class="nav-name">{prevProject.data.title}</span>
+              </a>
+            ) : (
+              <div />
+            )
+          }
+          {
+            nextProject ? (
+              <a href={`/projects/${nextProject.id}`} class="nav-card nav-next card card-interactive">
+                <span class="nav-dir">다음 프로젝트 →</span>
+                <span class="nav-name">{nextProject.data.title}</span>
+              </a>
+            ) : (
+              <div />
+            )
+          }
+        </nav>
+      </div>
+
+      <aside class="detail-aside">
+        <div class="card meta-card">
+          <h2 class="meta-title">Project Info</h2>
+
+          <dl class="meta-list">
+            <div>
+              <dt>기간</dt>
+              <dd>{data.period}</dd>
+            </div>
+            <div>
+              <dt>구성</dt>
+              <dd>{data.team}</dd>
+            </div>
+            <div>
+              <dt>카테고리</dt>
+              <dd>{category.label} ({category.ko})</dd>
+            </div>
+            <div>
+              <dt>상태</dt>
+              <dd>{status.label} ({status.ko})</dd>
+            </div>
+          </dl>
+
+          <div class="meta-block">
+            <h3>담당 역할</h3>
+            <div class="meta-tags">
+              {data.roles.map((r) => <span class="chip">{r}</span>)}
+            </div>
+          </div>
+
+          <div class="meta-block">
+            <h3>기술 스택</h3>
+            <div class="meta-tags">
+              {data.stack.map((s) => <span class="chip">{s}</span>)}
+            </div>
+          </div>
+
+          {
+            data.highlights.length > 0 && (
+              <div class="meta-block">
+                <h3>핵심 포인트</h3>
+                <ul class="highlight-list">
+                  {data.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .detail-hero {
+    padding: 44px 0 36px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .detail-badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .detail-title {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .detail-subtitle {
+    margin: 0;
+    max-width: 68ch;
+    font-size: 1.08rem;
+    color: var(--ink-secondary);
+  }
+
+  .detail-actions {
+    margin-top: 22px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.72fr);
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 64px;
+    align-items: start;
+  }
+
+  .detail-cover {
+    margin: 0 0 32px;
+    overflow: hidden;
+  }
+
+  .detail-cover img {
+    width: 100%;
+    height: auto;
+  }
+
+  .detail-cover-brand {
+    padding: 44px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--card-accent) 16%, transparent), transparent 60%),
+      var(--bg-subtle);
+  }
+
+  .detail-cover-brand img {
+    max-width: 340px;
+    width: 75%;
+  }
+
+  .detail-cover-brand .brand-dark {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .detail-cover-brand .brand-light {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .detail-cover-brand .brand-dark {
+    display: block;
+  }
+
+  .gallery-section {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .gallery-heading {
+    margin: 0 0 18px;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .shot-card {
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .shot-card img {
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .shot-card figcaption {
+    padding: 10px 14px;
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+  }
+
+  .project-nav {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .nav-card {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-next {
+    text-align: right;
+  }
+
+  .nav-dir {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .nav-name {
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .meta-card {
+    padding: 22px;
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .meta-title {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .meta-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meta-list dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .meta-list dd {
+    margin: 2px 0 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .meta-block h3 {
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .highlight-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.87rem;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  @media (max-width: 900px) {
+    .detail-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .meta-card {
+      position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gallery-grid,
+    .project-nav {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

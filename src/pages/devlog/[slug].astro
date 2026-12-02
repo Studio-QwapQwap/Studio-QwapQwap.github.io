@@ -1,0 +1,94 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const logs = await getCollection('devlog');
+  return logs.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+---
+
+<BaseLayout
+  title={`${data.title} — Dev Log | ${SITE.brand}`}
+  description={data.summary}
+>
+  <article>
+    <header class="page-header">
+      <div class="container article-head">
+        <a href="/devlog" class="back-link">← Dev Log 목록으로</a>
+        <div class="article-meta">
+          <time datetime={data.date}>{data.date}</time>
+          <span>·</span>
+          {
+            data.projectSlug ? (
+              <a href={`/projects/${data.projectSlug}`} class="project-link">
+                {data.project}
+              </a>
+            ) : (
+              <span class="project-link">{data.project}</span>
+            )
+          }
+        </div>
+        <h1 class="page-title">{data.title}</h1>
+        <p class="page-lead">{data.summary}</p>
+        <div class="tag-row">
+          {data.tags.map((t) => <span class="chip">#{t}</span>)}
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container article-body prose">
+        <Content />
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-head,
+  .article-body {
+    max-width: 780px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .project-link {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+  }
+</style>
