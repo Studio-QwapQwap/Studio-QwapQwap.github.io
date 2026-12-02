@@ -1,12 +1,11 @@
 <div align="center">
 
-# SABI.DEV — 장성환 (SabiAsagi)
+# 스튜디오 쾁쾁 (Studio QwapQwap)
 
-**Software Developer & Game Creator**  
-동서대학교 소프트웨어전공 · **Studio 쾁쾁 (Studio QwapQwap)**
+**Software & Indie Game Studio**
 
 [![Portfolio Website](https://img.shields.io/badge/🌐_Portfolio-studio--qwapqwap.github.io-d95d39?style=for-the-badge)](https://studio-qwapqwap.github.io/)
-[![Studio QwapQwap](https://img.shields.io/badge/Studio_쾁쾁-GitHub-141922?style=for-the-badge&logo=github)](https://github.com/Studio-QwapQwap)
+[![스튜디오 쾁쾁](https://img.shields.io/badge/스튜디오_쾁쾁-GitHub-141922?style=for-the-badge&logo=github)](https://github.com/Studio-QwapQwap)
 [![Email](https://img.shields.io/badge/Email-studio.qwapqwap@gmail.com-3b82f6?style=for-the-badge&logo=gmail&logoColor=white)](mailto:studio.qwapqwap@gmail.com)
 
 > **아이디어를 실제 서비스로.**  
@@ -20,7 +19,7 @@
 
 이 저장소(`Studio-QwapQwap/Studio-QwapQwap.github.io`)는 **GitHub 방문자용 요약(`README.md`)**과 **정식 포트폴리오 웹사이트([studio-qwapqwap.github.io](https://studio-qwapqwap.github.io/))**를 함께 운영합니다.
 
-- **Studio 쾁쾁 (`Studio-QwapQwap`)**: 공개 포트폴리오, GitHub Pages 웹사이트, 실제 서비스·게임 개발 저장소 통합 운영 (핵심 소스는 비공개 유지)
+- **스튜디오 쾁쾁 (`Studio-QwapQwap`)**: 공개 포트폴리오, GitHub Pages 웹사이트, 실제 서비스·게임 개발 저장소 통합 운영 (핵심 소스는 비공개 유지)
 - **라이브 서비스**: Cloudflare Workers 기반 실제 체험 가능한 웹 서비스·게임 운영
 
 ---
@@ -112,4 +111,4 @@ npm run preview # 빌드 결과 로컬 미리보기
 
 - **Website**: [https://studio-qwapqwap.github.io/](https://studio-qwapqwap.github.io/)
 - **Email**: [studio.qwapqwap@gmail.com](mailto:studio.qwapqwap@gmail.com)
-- **GitHub (Studio 쾁쾁)**: [github.com/Studio-QwapQwap](https://github.com/Studio-QwapQwap)
+- **GitHub (스튜디오 쾁쾁)**: [github.com/Studio-QwapQwap](https://github.com/Studio-QwapQwap)

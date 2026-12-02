@@ -31,7 +31,7 @@ const projects = defineCollection({
     featuredTag: z.string().optional(),
     order: z.number().default(99),
     period: z.string(),
-    team: z.string().default('개인 프로젝트 (Studio 쾁쾁)'),
+    team: z.string().default('스튜디오 쾁쾁'),
     roles: z.array(z.string()),
     stack: z.array(z.string()),
     highlights: z.array(z.string()).default([]),

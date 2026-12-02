@@ -8,7 +8,7 @@ status: 'planning'
 featured: false
 order: 5
 period: '2026 — 기획 단계'
-team: '개인 기획 · Studio 쾁쾁'
+team: '개인 기획 · 스튜디오 쾁쾁'
 roles:
   - '게임 콘셉트 · 세계관 기획'
   - '상점 운영 루프 · 경제 시스템 설계'

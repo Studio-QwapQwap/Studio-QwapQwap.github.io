@@ -10,7 +10,7 @@ featuredOrder: 2
 featuredTag: '02 · 웹 서비스 개발'
 order: 2
 period: '2026 — 현재'
-team: '개인 개발 · Studio 쾁쾁'
+team: '개인 개발 · 스튜디오 쾁쾁'
 roles:
   - '서비스 기획 · DB 스키마 설계'
   - '풀스택 웹 개발 (Next.js / Prisma)'
@@ -71,4 +71,4 @@ demoUrl: 'https://gamejachwi.studio-qwapqwap.workers.dev/'
 ## 7. 시연 및 참고 링크
 
 - 라이브 서비스: [겜자취 체험하기](https://gamejachwi.studio-qwapqwap.workers.dev/)
-- 소스코드: Studio 쾁쾁 비공개 저장소에서 관리 중
+- 소스코드: 스튜디오 쾁쾁 비공개 저장소에서 관리 중

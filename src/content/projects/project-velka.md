@@ -10,7 +10,7 @@ featuredOrder: 3
 featuredTag: '03 · 게임 기획 및 개발'
 order: 3
 period: '2025 — 현재 (Demo V0.35.0 제작)'
-team: '개인 개발 · Studio 쾁쾁'
+team: '개인 개발 · 스튜디오 쾁쾁'
 roles:
   - '게임 기획 · 세계관 및 시나리오 설계'
   - 'Godot 4 / GDScript 시스템 구현'

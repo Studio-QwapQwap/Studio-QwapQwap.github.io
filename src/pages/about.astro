@@ -5,15 +5,15 @@ import { SITE } from '../data/site';
 
 <BaseLayout
   title={`About — ${SITE.brand}`}
-  description="소프트웨어 개발자이자 게임 제작자 장성환(SabiAsagi · Studio 쾁쾁)의 개발 철학과 활동 소개"
+  description="소프트웨어와 인디 게임을 기획·개발·출시·운영하는 스튜디오 쾁쾁의 개발 철학과 활동 소개"
 >
   <section class="page-header">
     <div class="container">
       <span class="eyebrow">ABOUT</span>
       <h1 class="page-title">문제를 발견하고, 직접 만들고, 출시해서 개선합니다.</h1>
       <p class="page-lead">
-        안녕하세요, 동서대학교 소프트웨어전공 재학 중이며 인디 개발 스튜디오
-        <strong>{SITE.studio}</strong>을 운영하고 있는 <strong>{SITE.author} ({SITE.handle})</strong>입니다.
+        안녕하세요, 아이디어를 실제 서비스와 게임으로 만들어 가는
+        <strong>{SITE.studio}</strong>입니다.
       </p>
     </div>
   </section>
@@ -34,13 +34,13 @@ import { SITE } from '../data/site';
           《겜자취》에서는 사용자 피드백을 반영해 정보 추가/수정 건의 흐름과 프로필 공개 범위 보안을 고도화했습니다.
         </p>
 
-        <h2>Studio 쾁쾁과 포트폴리오 운영 구조</h2>
+        <h2>스튜디오 쾁쾁과 포트폴리오 운영 구조</h2>
         <p>
-          이 홈페이지는 일회성 제출용 문서가 아니라, 학업부터 개인 프로젝트와 창업 활동까지 장기적으로 축적하는
-          <strong>개인 개발자 홈페이지이자 Studio 쾁쾁의 공개 쇼케이스</strong>입니다.
+          이 홈페이지는 일회성 소개 문서가 아니라, 스튜디오 쾁쾁이 기획·개발·운영하는
+          모든 게임과 웹 서비스의 기록을 장기적으로 축적하는 <strong>공식 포트폴리오 쇼케이스</strong>입니다.
         </p>
         <ul>
-          <li><strong>Studio 쾁쾁 GitHub (Studio-QwapQwap)</strong> — 공개 포트폴리오, GitHub Pages 웹사이트 및 전체 서비스·게임 개발 저장소 통합 운영</li>
+          <li><strong>스튜디오 쾁쾁 GitHub (Studio-QwapQwap)</strong> — 공개 포트폴리오, GitHub Pages 웹사이트 및 전체 서비스·게임 개발 저장소 통합 운영</li>
           <li><strong>라이브 서비스</strong> — Cloudflare Workers 기반으로 브라우저에서 바로 체험 가능한 결과물 제공</li>
           <li><strong>내부 기획 문서 (Notion)</strong> — 사업 전략과 미공개 기획은 내부에서 관리하고, 공개 가능한 성과만 포트폴리오에 정리</li>
         </ul>
@@ -59,20 +59,16 @@ import { SITE } from '../data/site';
           <div class="profile-head">
             <img
               src="/images/brand/studio-qwapqwap.png"
-              alt="Studio 쾁쾁 로고"
+              alt="스튜디오 쾁쾁 로고"
               class="profile-logo"
             />
             <div>
-              <div class="profile-name">{SITE.author}</div>
+              <div class="profile-name">{SITE.studio}</div>
               <div class="profile-handle">@{SITE.handle}</div>
             </div>
           </div>
 
           <dl class="profile-meta">
-            <div>
-              <dt>소속</dt>
-              <dd>동서대학교 소프트웨어전공</dd>
-            </div>
             <div>
               <dt>스튜디오</dt>
               <dd>{SITE.studio} ({SITE.studioEn})</dd>
@@ -80,6 +76,10 @@ import { SITE } from '../data/site';
             <div>
               <dt>주력 분야</dt>
               <dd>Full-Stack Web · Indie Game · AIoT</dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href={SITE.githubStudio} target="_blank" rel="noopener noreferrer">github.com/Studio-QwapQwap</a></dd>
             </div>
             <div>
               <dt>이메일</dt>

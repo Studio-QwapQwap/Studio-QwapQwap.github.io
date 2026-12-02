@@ -12,16 +12,16 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     period: '2025 — 현재',
     category: 'Studio',
-    title: 'Founder & Lead Developer',
-    organization: 'Studio 쾁쾁 (Studio QwapQwap)',
+    title: '스튜디오 운영 및 라이브 서비스 출시',
+    organization: '스튜디오 쾁쾁 (Studio QwapQwap)',
     summary:
-      '게임과 웹 서비스를 직접 기획·개발·배포·운영하는 개인 개발 스튜디오를 운영하고 있습니다.',
+      '게임과 웹 서비스를 직접 기획·개발·배포·운영하는 개발 스튜디오입니다.',
     details: [
       '야구 시뮬레이션 게임 《낫아웃》 정식 출시 및 v2.51+ 지속 업데이트·운영자 텔레메트리 대시보드 운영',
       '게임 아카이브·컬렉션 플랫폼 《겜자취》 설계 및 Cloudflare Workers · Supabase 풀스택 개발',
       'Godot 4 기반 2.5D 미스터리 호러 《Project Velka》 세계관·시스템·데모 빌드 제작',
     ],
-    link: { label: 'Studio 쾁쾁 GitHub', href: 'https://github.com/Studio-QwapQwap' },
+    link: { label: '스튜디오 쾁쾁 GitHub', href: 'https://github.com/Studio-QwapQwap' },
   },
   {
     period: '2026',
