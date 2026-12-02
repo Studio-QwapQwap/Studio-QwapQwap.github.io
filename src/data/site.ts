@@ -9,10 +9,13 @@ export const SITE = {
   studioEn: 'Studio QwapQwap',
   affiliation: 'Studio QwapQwap · Indie Game & Web Service Studio',
   role: 'SOFTWARE & INDIE GAME STUDIO',
-  headline: '아이디어를 실제 서비스로.',
+  headline: '호기심을 물어와 새로운 가능성을 만듭니다.',
   email: 'studio.qwapqwap@gmail.com',
   githubMain: 'https://github.com/Studio-QwapQwap',
   githubStudio: 'https://github.com/Studio-QwapQwap',
+  instagram: 'https://www.instagram.com/studio_qwapqwap/',
+  threads: 'https://www.threads.com/@studio_qwapqwap',
+  socialHandle: '@studio_qwapqwap',
   siteUrl: 'https://studio-qwapqwap.github.io',
 } as const;
 

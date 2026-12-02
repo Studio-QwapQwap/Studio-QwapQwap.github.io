@@ -7,11 +7,12 @@
 **Software & Indie Game Studio**
 
 [![Portfolio Website](https://img.shields.io/badge/🌐_Portfolio-studio--qwapqwap.github.io-d95d39?style=for-the-badge)](https://studio-qwapqwap.github.io/)
-[![스튜디오 쾁쾁](https://img.shields.io/badge/스튜디오_쾁쾁-GitHub-141922?style=for-the-badge&logo=github)](https://github.com/Studio-QwapQwap)
+[![Instagram](https://img.shields.io/badge/Instagram-@studio__qwapqwap-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/studio_qwapqwap/)
+[![Threads](https://img.shields.io/badge/Threads-@studio__qwapqwap-111111?style=for-the-badge&logo=threads&logoColor=white)](https://www.threads.com/@studio_qwapqwap)
 [![Email](https://img.shields.io/badge/Email-studio.qwapqwap@gmail.com-3b82f6?style=for-the-badge&logo=gmail&logoColor=white)](mailto:studio.qwapqwap@gmail.com)
 
-> **아이디어를 실제 서비스로.**  
-> 실제 문제를 발견하고, 기획하고, 개발하고, 출시하고, 사용자 피드백으로 개선합니다.
+> **호기심을 물어와 새로운 가능성을 만듭니다.**  
+> 로고 속 강아지 쾁쾁이처럼 궁금한 건 일단 물어와 보고, 실제 게임과 서비스로 끝까지 만들어 냅니다.
 
 </div>
 
@@ -112,5 +113,7 @@ npm run preview # 빌드 결과 로컬 미리보기
 ## Contact
 
 - **Website**: [https://studio-qwapqwap.github.io/](https://studio-qwapqwap.github.io/)
+- **Instagram**: [@studio_qwapqwap](https://www.instagram.com/studio_qwapqwap/) (영상 쇼케이스)
+- **Threads**: [@studio_qwapqwap](https://www.threads.com/@studio_qwapqwap) (개발 근황 & 소통)
 - **Email**: [studio.qwapqwap@gmail.com](mailto:studio.qwapqwap@gmail.com)
 - **GitHub (스튜디오 쾁쾁)**: [github.com/Studio-QwapQwap](https://github.com/Studio-QwapQwap)

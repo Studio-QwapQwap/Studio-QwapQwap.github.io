@@ -43,20 +43,28 @@ const featuredIndices = ['01', '02', '03'];
           <span class="hero-affil">{SITE.affiliation}</span>
         </p>
         <p class="hero-desc">
-          실제 문제를 발견하고, 기획하고, 개발하고, 출시하고, 사용자 피드백으로 개선합니다.
+          로고 속 강아지 <strong>쾁쾁이</strong>처럼, 궁금한 건 일단 입에 물어와 보고 직접 만들어 봅니다.
           고교·프로야구 시뮬레이션부터 게임 아카이브, 미스터리 호러, 현장 업무 솔루션, AIoT까지
-          만드는 전 과정을 기록합니다.
+          기획·개발·출시·개선의 전 과정을 기록합니다.
         </p>
 
         <div class="hero-actions">
           <a href="/projects" class="btn btn-primary">View Projects</a>
           <a
-            href={SITE.githubMain}
+            href={SITE.threads}
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-secondary"
           >
-            GitHub ↗
+            Threads ↗
+          </a>
+          <a
+            href={SITE.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            Instagram ↗
           </a>
           <a href="/about" class="btn btn-ghost">About →</a>
         </div>
@@ -246,7 +254,8 @@ const featuredIndices = ['01', '02', '03'];
         </p>
         <div class="contact-email">{SITE.email}</div>
         <div class="band-actions">
-          <a href={`mailto:${SITE.email}`} class="btn btn-accent">이메일 보내기</a>
+          <a href={SITE.threads} target="_blank" rel="noopener noreferrer" class="btn btn-accent">Threads 소통 ↗</a>
+          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Instagram ↗</a>
           <a href="/contact" class="btn btn-secondary">Contact 페이지</a>
         </div>
       </div>
