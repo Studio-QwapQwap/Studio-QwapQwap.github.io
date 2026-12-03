@@ -1,8 +1,8 @@
 export const SITE = {
   brand: '스튜디오 쾁쾁',
-  title: '스튜디오 쾁쾁 — Software & Indie Game Studio',
+  title: '스튜디오 쾁쾁 — 무료 웹 게임 & 웹 서비스 쇼케이스 | Studio QwapQwap',
   description:
-    '호기심을 물어와 새로운 가능성을 만듭니다. 소프트웨어와 인디 게임을 기획·개발·출시·운영하는 스튜디오 쾁쾁(Studio QwapQwap)의 포트폴리오와 개발 기록.',
+    '설치 없이 바로 즐기는 야구 시뮬레이션 낫아웃, 게임 박물관 겜자취, 2.5D 미스터리 호러 Project Velka, 방탈출 웹 게임까지. 스튜디오 쾁쾁(Studio QwapQwap)의 프로덕트와 포트폴리오.',
   author: '스튜디오 쾁쾁',
   handle: 'Studio-QwapQwap',
   studio: '스튜디오 쾁쾁',
@@ -20,12 +20,18 @@ export const SITE = {
 } as const;
 
 export const NAV_ITEMS = [
+  { href: '/', label: 'Products' },
+  { href: '/portfolio', label: 'Portfolio' },
   { href: '/about', label: 'About' },
-  { href: '/projects', label: 'Projects' },
+  { href: '/contact', label: 'Contact' },
+] as const;
+
+export const PORTFOLIO_TABS = [
+  { href: '/portfolio', label: 'Overview' },
+  { href: '/projects', label: 'All Projects' },
   { href: '/skills', label: 'Skills' },
   { href: '/experience', label: 'Experience' },
   { href: '/devlog', label: 'Dev Log' },
-  { href: '/contact', label: 'Contact' },
 ] as const;
 
 export type ProjectCategory =

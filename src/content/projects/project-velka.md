@@ -8,6 +8,19 @@ status: 'in-development'
 featured: true
 featuredOrder: 3
 featuredTag: '03 · 게임 기획 및 개발'
+showcase: true
+showcaseOrder: 3
+showcaseBadge: 'PC 미스터리 호러 · 데모 테스트'
+showcasePitch: '닫힌 공간 속 규칙을 파악해 생존하고, CCTV와 현장 단서·인물 대화로 진실을 추론하는 2.5D 쿼터뷰 미스터리 호러 게임입니다.'
+ctaLabel: '테스터키 신청'
+ctaHref: '/contact?topic=velka-tester#tester'
+ctaExternal: false
+seoTitle: 'Project Velka (프로젝트 벨카) - 2.5D 쿼터뷰 미스터리 호러 인디 게임 | 스튜디오 쾁쾁'
+seoDescription: '규칙 기반 생존과 CCTV·현장 조사, 다중 인물 추론을 결합한 Godot 2.5D 쿼터뷰 PC 미스터리 호러 게임. 스튜디오 쾁쾁에서 데모 테스터키를 신청하세요.'
+ogTitle: 'Project Velka - 2.5D 쿼터뷰 미스터리 호러 게임'
+ogDescription: '규칙을 파악해 생존하고 단서로 진실을 추론하라. Windows PC 데모 테스터 모집 중!'
+ogImage: '/images/og/og-project-velka.png'
+ogImageAlt: 'Project Velka (프로젝트 벨카) — 2.5D 쿼터뷰 미스터리 호러 게임 배너'
 order: 3
 period: '2025 — 현재 (Demo V0.35.0 제작)'
 team: '개인 개발 · 스튜디오 쾁쾁'

@@ -8,6 +8,19 @@ status: 'in-development'
 featured: true
 featuredOrder: 2
 featuredTag: '02 · 웹 서비스 개발'
+showcase: true
+showcaseOrder: 2
+showcaseBadge: '웹 서비스 · 공개 체험 중'
+showcasePitch: '레트로 콘솔부터 최신 타이틀까지 게임·플랫폼·제작사를 한눈에 탐색하고, 나만의 게임 수집장을 기록·공유하는 게임 박물관 플랫폼입니다.'
+ctaLabel: '체험하기'
+ctaHref: 'https://gamejachwi.studio-qwapqwap.workers.dev/'
+ctaExternal: true
+seoTitle: '겜자취 (GameJachwi) - 게임 박물관 & 나만의 게임 컬렉션 아카이브 | 스튜디오 쾁쾁'
+seoDescription: '레트로 콘솔부터 최신 타이틀까지 게임·플랫폼·제작사를 탐색하고 나만의 게임 수집장을 기록·공유하는 웹 서비스 겜자취를 무료로 체험해 보세요.'
+ogTitle: '겜자취 (GameJachwi) - 게임 박물관 & 개인 수집장'
+ogDescription: '게임·콘솔·제작사 통합 아카이브와 나만의 게임 컬렉션 기록, 브라우저에서 바로 체험하기!'
+ogImage: '/images/og/og-gamejachwi.png'
+ogImageAlt: '겜자취 (GameJachwi) — 게임 박물관과 나만의 게임 수집장 웹 서비스 배너'
 order: 2
 period: '2026 — 현재'
 team: '개인 개발 · 스튜디오 쾁쾁'

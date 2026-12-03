@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortfolioSubnav from '../../components/PortfolioSubnav.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import {
   CATEGORY_META,
@@ -29,6 +30,8 @@ const projects = (await getCollection('projects')).sort(
       </p>
     </div>
   </section>
+
+  <PortfolioSubnav />
 
   <section class="section-tight">
     <div class="container">
@@ -227,8 +230,8 @@ const projects = (await getCollection('projects')).sort(
     color: var(--ink);
   }
 
-  .projects-grid article[hidden] {
-    display: none;
+  .projects-grid :global(article[hidden]) {
+    display: none !important;
   }
 
   .empty-state {
