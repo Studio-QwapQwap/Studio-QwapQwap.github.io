@@ -10,8 +10,8 @@ featuredOrder: 1
 featuredTag: '01 · 실제 출시 및 운영'
 showcase: true
 showcaseOrder: 1
-showcaseBadge: '무료 웹 게임 · 바로 플레이'
-showcasePitch: '전국 91개 고교 야구부 선수 육성부터 신인 드래프트, KBO 1·2·3군 구단 운영(GM)까지 설치 없이 브라우저에서 바로 즐겨보세요.'
+showcaseBadge: '무료 웹 야구 게임 · 바로 플레이'
+showcasePitch: '전국 91개 고교 야구부에서 선수를 직접 키우고, 신인 드래프트를 거쳐 KBO 구단까지 운영해 볼 수 있어요. 설치 없이 브라우저만 열면 바로 첫 경기를 시작할 수 있답니다!'
 ctaLabel: '바로 플레이'
 ctaHref: 'https://not-out.studio-qwapqwap.workers.dev/#/'
 ctaExternal: true

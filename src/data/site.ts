@@ -20,7 +20,7 @@ export const SITE = {
 } as const;
 
 export const NAV_ITEMS = [
-  { href: '/', label: 'Products' },
+  { href: '/', label: 'Home' },
   { href: '/portfolio', label: 'Portfolio' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },

@@ -27,15 +27,16 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
           <span class="pulse-dot" aria-hidden="true"></span>
           GAMES &amp; WEB SERVICES · {SITE.studioEn.toUpperCase()}
         </span>
-        <h1 class="hero-title">{SITE.headline}</h1>
+        <h1 class="hero-title">호기심을 물어와<br />재미있는 가능성을 만들어요.</h1>
         <p class="hero-intro">
-          설치 없이 브라우저에서 바로 즐기는 게임과 웹 서비스를 만드는
-          <strong>{SITE.studio}</strong>입니다.
+          안녕하세요! 궁금한 건 일단 입에 물어와 보는
+          <strong>{SITE.studio}</strong>이에요.
         </p>
         <p class="hero-desc">
-          고교·프로야구 시뮬레이션 <strong>《낫아웃》</strong>, 게임 박물관 &amp; 수집장
-          <strong>《겜자취》</strong>, 2.5D 미스터리 호러 <strong>《Project Velka》</strong>,
-          서사형 방탈출 <strong>《오후 4시 17분의 방》</strong>까지 — 지금 바로 플레이하고 체험해 보세요.
+          설치 없이 브라우저에서 바로 놀 수 있는 야구 게임 <strong>《낫아웃》</strong>부터,
+          내 게임 추억을 차곡차곡 모으는 <strong>《겜자취》</strong>, 으스스한 규칙을 추리하는
+          <strong>《Project Velka》</strong>, 멈춘 방의 기억을 찾는 <strong>《오후 4시 17분의 방》</strong>까지
+          — 쾁쾁이가 열심히 물어온 게임과 서비스들, 편하게 구경하고 놀다 가세요!
         </p>
 
         <div class="hero-actions">
@@ -47,7 +48,7 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
           >
             ⚾ 낫아웃 바로 플레이 ↗
           </a>
-          <a href="#products" class="btn btn-primary btn-lg">프로덕트 둘러보기 ↓</a>
+          <a href="#products" class="btn btn-primary btn-lg">뭘 만들었나 구경하기 ↓</a>
           <a
             href={SITE.threads}
             target="_blank"
@@ -79,12 +80,12 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
             />
             <div>
               <div class="launchpad-name">{SITE.studio}</div>
-              <div class="launchpad-sub">PLAY &amp; EXPLORE NOW</div>
+              <div class="launchpad-sub">쾁쾁이가 물어온 놀거리들</div>
             </div>
           </div>
           <span class="badge status-emerald">
             <span class="badge-dot" aria-hidden="true"></span>
-            4 PRODUCTS
+            4개 공개 중
           </span>
         </div>
 
@@ -113,7 +114,7 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
         </ul>
 
         <div class="launchpad-foot">
-          <span>기술 · 이력 · AIoT · 개발 기록은 별도 공간에</span>
+          <span>기술 스택 · 이력 · 개발 기록이 궁금하다면</span>
           <a href="/portfolio">Portfolio →</a>
         </div>
       </aside>
@@ -124,13 +125,13 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">PLAYABLE &amp; INTERACTIVE PRODUCTS</span>
-          <h2 class="section-title">지금 만나보는 스튜디오 쾁쾁 프로덕트</h2>
+          <span class="eyebrow">QWAPQWAP SHOWCASE</span>
+          <h2 class="section-title">지금 바로 놀아볼 수 있는 게임 &amp; 서비스</h2>
           <p class="section-desc">
-            유저가 직접 플레이하고 써 볼 수 있는 게임과 웹 서비스 4종을 한곳에 모았습니다.
+            쾁쾁이가 재미있을 것 같아서 직접 만들고 운영 중인 게임과 웹 서비스들이에요. 마음에 드는 걸 골라 눌러보세요!
           </p>
         </div>
-        <a href="/portfolio" class="text-link">기술·이력·전체 아카이브 (Portfolio) →</a>
+        <a href="/portfolio" class="text-link">기술·이력·전체 아카이브 보기 (Portfolio) →</a>
       </div>
 
       <div class="showcase-grid">
@@ -203,7 +204,7 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
 
                     {showSecondary ? (
                       <a href={detailHref} class="btn btn-secondary">
-                        상세 소개
+                        이야기 더 보기
                       </a>
                     ) : (
                       <a
@@ -212,7 +213,7 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
                         rel="noopener noreferrer"
                         class="btn btn-secondary"
                       >
-                        제작 근황 ↗
+                        만드는 과정 보기 ↗
                       </a>
                     )}
                   </div>
@@ -228,11 +229,11 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
   <section class="section section-border section-tinted">
     <div class="container split-band">
       <div class="card band-card">
-        <span class="eyebrow">COMMUNITY &amp; UPDATES</span>
-        <h2 class="band-title">신작 소식과 업데이트는 스레드·인스타에서</h2>
+        <span class="eyebrow">SAY HI TO QWAPQWAP</span>
+        <h2 class="band-title">새 소식과 만드는 이야기는 스레드·인스타에서!</h2>
         <p class="band-desc">
-          낫아웃 밸런스 패치, Project Velka 한정 테스터키 모집, 오후 4시 17분의 방 제작 과정까지
-          실제 플레이 화면과 개발 뒷이야기를 가장 먼저 공유합니다.
+          낫아웃 새 업데이트 소식, Project Velka 한정 테스터키 모집, 오후 4시 17분의 방 다듬는 과정까지
+          스레드와 인스타그램에 가장 먼저 들려드리고 있어요. 놀러 와서 편하게 말 걸어 주세요!
         </p>
         <div class="band-actions">
           <a
@@ -241,7 +242,7 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
             rel="noopener noreferrer"
             class="btn btn-accent"
           >
-            Threads 팔로우 ↗
+            Threads 놀러가기 ↗
           </a>
           <a
             href={SITE.instagram}
@@ -259,9 +260,9 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
         <span class="eyebrow">FOR COLLABORATORS &amp; RECRUITERS</span>
         <h2 class="band-title">기술 스택 · 이력 · 개발 아카이브를 찾으시나요?</h2>
         <p class="band-desc">
-          협업자·채용 담당자분들을 위해 <strong>Skills</strong>, <strong>Experience</strong>,
+          협업이나 채용, 기술 이야기가 궁금하신 분들을 위해 <strong>Skills</strong>, <strong>Experience</strong>,
           <strong>AIoT · 대학 팀 프로젝트</strong>, <strong>Dev Log</strong>는
-          별도의 <strong>Portfolio &amp; Archive</strong> 공간에 체계적으로 분리해 두었습니다.
+          차분하게 정리된 <strong>Portfolio &amp; Archive</strong> 공간에 따로 모아 두었어요.
         </p>
         <div class="archive-chips">
           <a href="/skills" class="chip-link">Skills</a>

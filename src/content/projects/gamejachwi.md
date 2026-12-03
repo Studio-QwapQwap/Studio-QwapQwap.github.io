@@ -10,8 +10,8 @@ featuredOrder: 2
 featuredTag: '02 · 웹 서비스 개발'
 showcase: true
 showcaseOrder: 2
-showcaseBadge: '웹 서비스 · 공개 체험 중'
-showcasePitch: '레트로 콘솔부터 최신 타이틀까지 게임·플랫폼·제작사를 한눈에 탐색하고, 나만의 게임 수집장을 기록·공유하는 게임 박물관 플랫폼입니다.'
+showcaseBadge: '게임 박물관 · 무료 웹 서비스'
+showcasePitch: '어릴 적 갖고 놀던 레트로 콘솔부터 최신 타이틀까지 한눈에 둘러보고, 내가 해 본 게임과 소장 목록을 차곡차곡 기록하고 나눌 수 있는 게임 박물관이에요.'
 ctaLabel: '체험하기'
 ctaHref: 'https://gamejachwi.studio-qwapqwap.workers.dev/'
 ctaExternal: true
