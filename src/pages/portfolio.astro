@@ -1,0 +1,440 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PortfolioSubnav from '../components/PortfolioSubnav.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { CATEGORY_META, CATEGORY_ORDER, SITE } from '../data/site';
+import { EXPERIENCE_ITEMS } from '../data/experience';
+import { SKILL_GROUPS } from '../data/skills';
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const archiveProjects = allProjects
+  .filter((p) => !p.data.showcase)
+  .slice(0, 6);
+
+const allLogs = (await getCollection('devlog')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+const recentLogs = allLogs.slice(0, 3);
+
+const categoryCounts = CATEGORY_ORDER.map((cat) => ({
+  key: cat,
+  meta: CATEGORY_META[cat],
+  count: allProjects.filter((p) => p.data.category === cat).length,
+}));
+
+const liveProjects = allProjects.filter((p) => Boolean(p.data.demoUrl));
+---
+
+<BaseLayout
+  title={`Portfolio & Archive — ${SITE.brand}`}
+  description="스튜디오 쾁쾁의 기술 스택(Skills), 활동 이력(Experience), AIoT·대학 팀 프로젝트, 개발 기록(Dev Log)을 정리한 협업자·채용 담당자용 포트폴리오 공간"
+>
+  <section class="page-header">
+    <div class="container header-flex">
+      <div>
+        <span class="eyebrow">PORTFOLIO &amp; STUDIO ARCHIVE</span>
+        <h1 class="page-title">기술 · 이력 · 프로젝트 아카이브</h1>
+        <p class="page-lead">
+          협업자, 개발자, 채용 담당자분들을 위한 공간입니다. 게임·웹 서비스 외에
+          <strong>AIoT</strong>, <strong>대학 팀 프로젝트</strong>, <strong>업무 솔루션</strong>,
+          <strong>Skills</strong>, <strong>Experience</strong>, <strong>Dev Log</strong>를 한곳에서 확인할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="stats-pill card" aria-label="아카이브 요약 지표">
+        <div class="stat">
+          <span class="stat-val">{allProjects.length}</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">{liveProjects.length}</span>
+          <span class="stat-label">Live Demos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">{allLogs.length}</span>
+          <span class="stat-label">Dev Logs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PortfolioSubnav />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">PROJECT INDEX</span>
+          <h2 class="section-title">카테고리별 전체 탐색</h2>
+          <p class="section-desc">
+            개인 게임·웹 프로덕트부터 AIoT, 대학 팀 프로젝트, 공개 가능한 기획 아카이브까지 분류해 두었습니다.
+          </p>
+        </div>
+        <a href="/projects" class="text-link">전체 프로젝트 필터 보기 ({allProjects.length}) →</a>
+      </div>
+
+      <div class="category-grid">
+        {
+          categoryCounts.map((cat) => (
+            <a href={`/projects?category=${cat.key}`} class="cat-card card card-interactive">
+              <div class="cat-card-top">
+                <span class="cat-card-title">{cat.meta.label}</span>
+                <span class="cat-card-count">{cat.count}</span>
+              </div>
+              <p class="cat-card-desc">{cat.meta.description}</p>
+              <span class="cat-card-go">필터로 보기 →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-border section-tinted">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">ENGINEERING · AIOT · UNIVERSITY</span>
+          <h2 class="section-title">확장 프로젝트 &amp; 연구 아카이브</h2>
+          <p class="section-desc">
+            메인 프로덕트 쇼케이스 외에 현장 업무 솔루션, AIoT, 대학 팀 프로젝트, 기획 아카이브입니다.
+          </p>
+        </div>
+        <a href="/projects" class="text-link">13개 프로젝트 모두 보기 →</a>
+      </div>
+
+      <div class="grid-3">
+        {archiveProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-border">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">DEV LOG</span>
+          <h2 class="section-title">최근 개발 및 트러블슈팅 기록</h2>
+          <p class="section-desc">
+            출시 이후의 보안·무결성 보강, 데이터 파이프라인, 온디바이스 AI 실험 의사결정을 기록합니다.
+          </p>
+        </div>
+        <a href="/devlog" class="text-link">모든 Dev Log 보기 →</a>
+      </div>
+
+      <div class="log-list">
+        {
+          recentLogs.map((entry) => (
+            <a href={`/devlog/${entry.id}`} class="log-row card card-interactive">
+              <div class="log-meta">
+                <time datetime={entry.data.date}>{entry.data.date}</time>
+                <span class="chip">{entry.data.project}</span>
+              </div>
+              <div class="log-body">
+                <h3>{entry.data.title}</h3>
+                <p>{entry.data.summary}</p>
+              </div>
+              <span class="log-arrow" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-border section-tinted">
+    <div class="container split-band">
+      <div class="card band-card">
+        <span class="eyebrow">SKILLS &amp; STACK</span>
+        <h2 class="band-title">기술 스택과 실제 적용 맥락</h2>
+        <p class="band-desc">
+          단순 배지 나열 대신 각 기술을 어떤 프로젝트와 문제 해결에 적용했는지 정리했습니다.
+        </p>
+        <ul class="mini-skills">
+          {
+            SKILL_GROUPS.map((group) => (
+              <li>
+                <strong>{group.title}</strong>
+                <span>{group.items.map((i) => i.name).join(' · ')}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a href="/skills" class="text-link">Skills 상세 보기 →</a>
+      </div>
+
+      <div class="card band-card">
+        <span class="eyebrow">EXPERIENCE &amp; ACTIVITIES</span>
+        <h2 class="band-title">학업 · 스튜디오 · 프로젝트 이력</h2>
+        <p class="band-desc">
+          동서대학교 전공 활동, 게임 어워드 출품, 현장 업무 분석, 스튜디오 운영 이력입니다.
+        </p>
+        <ul class="mini-timeline">
+          {
+            EXPERIENCE_ITEMS.slice(0, 5).map((item) => (
+              <li>
+                <span class="mini-period">{item.period}</span>
+                <span class="mini-title">{item.organization} — {item.title}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a href="/experience" class="text-link">전체 이력 보기 →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .header-flex {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .stats-pill {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(76px, 1fr));
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-val {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .section-tinted {
+    background: var(--bg-subtle);
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .cat-card {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .cat-card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .cat-card-count {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--ink-secondary);
+  }
+
+  .cat-card-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .cat-card-go {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .log-row {
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 24px;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .log-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .log-meta time {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .log-body h3 {
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .log-body p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .log-arrow {
+    color: var(--ink-muted);
+    font-weight: 700;
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+
+  .log-row:hover .log-arrow {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  .split-band {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .band-card {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .band-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.38rem;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .band-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+  }
+
+  .mini-skills {
+    list-style: none;
+    margin: 4px 0 6px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mini-skills li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.88rem;
+  }
+
+  .mini-skills strong {
+    color: var(--ink);
+    font-size: 0.9rem;
+  }
+
+  .mini-skills span {
+    color: var(--ink-muted);
+    font-size: 0.83rem;
+  }
+
+  .mini-timeline {
+    list-style: none;
+    margin: 4px 0 6px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mini-timeline li {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 10px;
+    font-size: 0.89rem;
+    align-items: baseline;
+  }
+
+  .mini-period {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .mini-title {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  @media (max-width: 980px) {
+    .category-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .split-band {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .category-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .log-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .log-arrow {
+      display: none;
+    }
+  }
+</style>
+

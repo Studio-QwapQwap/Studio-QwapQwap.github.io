@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PortfolioSubnav from '../components/PortfolioSubnav.astro';
 import { SITE } from '../data/site';
 import { EXPERIENCE_ITEMS } from '../data/experience';
 
@@ -26,6 +27,8 @@ const categoryLabels: Record<string, string> = {
       </p>
     </div>
   </section>
+
+  <PortfolioSubnav />
 
   <section class="section">
     <div class="container">

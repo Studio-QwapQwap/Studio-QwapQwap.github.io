@@ -1,0 +1,81 @@
+---
+import { PORTFOLIO_TABS } from '../data/site';
+
+const pathname = Astro.url.pathname;
+const isTabActive = (href: string) =>
+  pathname === href || pathname.startsWith(`${href}/`);
+---
+
+<nav class="portfolio-subnav" aria-label="Portfolio & Archive 탐색">
+  <div class="container subnav-inner">
+    <span class="subnav-label">PORTFOLIO / ARCHIVE</span>
+    <div class="subnav-tabs">
+      {
+        PORTFOLIO_TABS.map((tab) => (
+          <a
+            href={tab.href}
+            class:list={['subnav-tab', { active: isTabActive(tab.href) }]}
+            aria-current={isTabActive(tab.href) ? 'page' : undefined}
+          >
+            {tab.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</nav>
+
+<style>
+  .portfolio-subnav {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-subtle);
+  }
+
+  .subnav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .subnav-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+  }
+
+  .subnav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .subnav-tab {
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .subnav-tab:hover {
+    color: var(--ink);
+    background: var(--surface);
+    border-color: var(--border);
+  }
+
+  .subnav-tab.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    font-weight: 600;
+  }
+</style>

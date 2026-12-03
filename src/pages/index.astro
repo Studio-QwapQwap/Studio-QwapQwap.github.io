@@ -1,32 +1,22 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { CATEGORY_META, CATEGORY_ORDER, SITE } from '../data/site';
-import { EXPERIENCE_ITEMS } from '../data/experience';
+import { CATEGORY_META, SITE, STATUS_META } from '../data/site';
 
 const allProjects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order
 );
 
-const featuredProjects = allProjects
-  .filter((p) => p.data.featured)
-  .sort((a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99))
-  .slice(0, 3);
+const showcaseProducts = allProjects
+  .filter((p) => p.data.showcase)
+  .sort((a, b) => (a.data.showcaseOrder ?? 99) - (b.data.showcaseOrder ?? 99));
 
-const allLogs = (await getCollection('devlog')).sort((a, b) =>
-  b.data.date.localeCompare(a.data.date)
-);
-const recentLogs = allLogs.slice(0, 3);
-
-const categoryCounts = CATEGORY_ORDER.map((cat) => ({
-  key: cat,
-  meta: CATEGORY_META[cat],
-  count: allProjects.filter((p) => p.data.category === cat).length,
-}));
-
-const liveProjects = allProjects.filter((p) => Boolean(p.data.demoUrl));
-const featuredIndices = ['01', '02', '03'];
+const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
+  'not-out': { emoji: '⚾', action: '바로 플레이 ↗' },
+  gamejachwi: { emoji: '🕹️', action: '체험하기 ↗' },
+  'project-velka': { emoji: '🔑', action: '테스터키 신청 →' },
+  'room-0417': { emoji: '🚪', action: '작품 보기 →' },
+};
 ---
 
 <BaseLayout>
@@ -35,21 +25,29 @@ const featuredIndices = ['01', '02', '03'];
       <div class="hero-copy">
         <span class="eyebrow">
           <span class="pulse-dot" aria-hidden="true"></span>
-          {SITE.role}
+          GAMES &amp; WEB SERVICES · {SITE.studioEn.toUpperCase()}
         </span>
         <h1 class="hero-title">{SITE.headline}</h1>
         <p class="hero-intro">
-          안녕하세요, <strong>{SITE.author}</strong>입니다.<br />
-          <span class="hero-affil">{SITE.affiliation}</span>
+          설치 없이 브라우저에서 바로 즐기는 게임과 웹 서비스를 만드는
+          <strong>{SITE.studio}</strong>입니다.
         </p>
         <p class="hero-desc">
-          로고 속 강아지 <strong>쾁쾁이</strong>처럼, 궁금한 건 일단 입에 물어와 보고 직접 만들어 봅니다.
-          고교·프로야구 시뮬레이션부터 게임 아카이브, 미스터리 호러, 현장 업무 솔루션, AIoT까지
-          기획·개발·출시·개선의 전 과정을 기록합니다.
+          고교·프로야구 시뮬레이션 <strong>《낫아웃》</strong>, 게임 박물관 &amp; 수집장
+          <strong>《겜자취》</strong>, 2.5D 미스터리 호러 <strong>《Project Velka》</strong>,
+          서사형 방탈출 <strong>《오후 4시 17분의 방》</strong>까지 — 지금 바로 플레이하고 체험해 보세요.
         </p>
 
         <div class="hero-actions">
-          <a href="/projects" class="btn btn-primary">View Projects</a>
+          <a
+            href="https://not-out.studio-qwapqwap.workers.dev/#/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-accent btn-lg"
+          >
+            ⚾ 낫아웃 바로 플레이 ↗
+          </a>
+          <a href="#products" class="btn btn-primary btn-lg">프로덕트 둘러보기 ↓</a>
           <a
             href={SITE.threads}
             target="_blank"
@@ -66,160 +64,162 @@ const featuredIndices = ['01', '02', '03'];
           >
             Instagram ↗
           </a>
-          <a href="/about" class="btn btn-ghost">About →</a>
         </div>
       </div>
 
-      <aside class="dossier card" aria-label="스튜디오 현황">
-        <div class="dossier-head">
-          <div class="dossier-brand">
+      <aside class="launchpad card" aria-label="바로 즐기기">
+        <div class="launchpad-head">
+          <div class="launchpad-brand">
             <img
               src="/images/brand/studio-qwapqwap-logo.jpg"
               alt="스튜디오 쾁쾁 로고"
               class="studio-emblem"
+              width="50"
+              height="50"
             />
             <div>
-              <div class="dossier-name">{SITE.studio}</div>
-              <div class="dossier-sub">{SITE.studioEn} · Official Showcase</div>
+              <div class="launchpad-name">{SITE.studio}</div>
+              <div class="launchpad-sub">PLAY &amp; EXPLORE NOW</div>
             </div>
           </div>
           <span class="badge status-emerald">
             <span class="badge-dot" aria-hidden="true"></span>
-            ACTIVE
+            4 PRODUCTS
           </span>
         </div>
 
-        <div class="dossier-stats">
-          <div class="stat">
-            <span class="stat-val">{allProjects.length}</span>
-            <span class="stat-label">Projects</span>
-          </div>
-          <div class="stat">
-            <span class="stat-val">{liveProjects.length}</span>
-            <span class="stat-label">Live Demos</span>
-          </div>
-          <div class="stat">
-            <span class="stat-val">{CATEGORY_ORDER.length}</span>
-            <span class="stat-label">Tracks</span>
-          </div>
-        </div>
+        <ul class="launchpad-list">
+          {
+            showcaseProducts.map((item) => {
+              const href = item.data.ctaHref ?? item.data.demoUrl ?? `/projects/${item.id}/`;
+              const isExt = item.data.ctaExternal ?? href.startsWith('http');
+              const meta = quickLaunchMeta[item.id] ?? { emoji: '✨', action: '보기 →' };
+              return (
+                <li>
+                  <a
+                    href={href}
+                    target={isExt ? '_blank' : undefined}
+                    rel={isExt ? 'noopener noreferrer' : undefined}
+                  >
+                    <span class="launch-title">
+                      <span aria-hidden="true">{meta.emoji}</span> {item.data.title}
+                    </span>
+                    <span class="launch-cta">{meta.action}</span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
 
-        <div class="dossier-live">
-          <div class="dossier-section-label">LIVE SERVICES</div>
-          <ul>
-            <li>
-              <a
-                href="https://not-out.studio-qwapqwap.workers.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>⚾ 낫아웃 (Not Out)</span>
-                <span class="live-meta">Released ↗</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://gamejachwi.studio-qwapqwap.workers.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>🕹️ 겜자취 (GameJachwi)</span>
-                <span class="live-meta">In Dev ↗</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="dossier-foot">
-          <span>스튜디오 쾁쾁 · 포트폴리오 · 라이브 서비스</span>
-          <a href={SITE.githubStudio} target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
+        <div class="launchpad-foot">
+          <span>기술 · 이력 · AIoT · 개발 기록은 별도 공간에</span>
+          <a href="/portfolio">Portfolio →</a>
         </div>
       </aside>
     </div>
   </section>
 
-  <section class="section section-border">
+  <section id="products" class="section section-border">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">FEATURED PROJECTS</span>
-          <h2 class="section-title">대표 프로젝트 3선</h2>
+          <span class="eyebrow">PLAYABLE &amp; INTERACTIVE PRODUCTS</span>
+          <h2 class="section-title">지금 만나보는 스튜디오 쾁쾁 프로덕트</h2>
           <p class="section-desc">
-            출시·운영, 풀스택 웹 서비스, 게임 기획·개발 역량을 대표하는 세 가지 프로젝트입니다.
+            유저가 직접 플레이하고 써 볼 수 있는 게임과 웹 서비스 4종을 한곳에 모았습니다.
           </p>
         </div>
-        <a href="/projects" class="text-link">View All Projects ({allProjects.length}) →</a>
+        <a href="/portfolio" class="text-link">기술·이력·전체 아카이브 (Portfolio) →</a>
       </div>
 
-      <div class="grid-3">
+      <div class="showcase-grid">
         {
-          featuredProjects.map((project, idx) => (
-            <ProjectCard project={project} featuredIndex={featuredIndices[idx]} />
-          ))
-        }
-      </div>
-    </div>
-  </section>
+          showcaseProducts.map((project, idx) => {
+            const { data, id } = project;
+            const category = CATEGORY_META[data.category];
+            const status = STATUS_META[data.status];
+            const detailHref = `/projects/${id}/`;
+            const primaryHref = data.ctaHref ?? data.demoUrl ?? detailHref;
+            const primaryExternal =
+              data.ctaExternal ?? primaryHref.startsWith('http');
+            const primaryLabel = data.ctaLabel ?? '자세히 보기';
+            const showSecondary = primaryHref !== detailHref;
+            const visualSrc = data.ogImage ?? data.cover;
+            const visualAlt = data.ogImageAlt ?? `${data.title} 대표 화면`;
+            const isPrimaryAccent = idx < 3;
 
-  <section class="section section-border section-tinted">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">PORTFOLIO INDEX</span>
-          <h2 class="section-title">카테고리별 탐색</h2>
-          <p class="section-desc">
-            개인 게임·웹 프로젝트부터 대학 팀 프로젝트, 공개 가능한 기획 아카이브까지 구분해 정리했습니다.
-          </p>
-        </div>
-      </div>
+            return (
+              <article class="showcase-card card card-interactive">
+                <a
+                  href={primaryHref}
+                  target={primaryExternal ? '_blank' : undefined}
+                  rel={primaryExternal ? 'noopener noreferrer' : undefined}
+                  class="showcase-media"
+                  aria-label={`${data.title} ${primaryLabel}`}
+                >
+                  {visualSrc ? (
+                    <img src={visualSrc} alt={visualAlt} loading={idx < 2 ? 'eager' : 'lazy'} />
+                  ) : (
+                    <div class="media-fallback" style={`--card-accent: ${data.accent};`}>
+                      <span>{data.englishTitle ?? data.title}</span>
+                    </div>
+                  )}
+                  <span class="media-index">0{idx + 1}</span>
+                </a>
 
-      <div class="category-grid">
-        {
-          categoryCounts.map((cat) => (
-            <a href={`/projects?category=${cat.key}`} class="cat-card card card-interactive">
-              <div class="cat-card-top">
-                <span class="cat-card-title">{cat.meta.label}</span>
-                <span class="cat-card-count">{cat.count}</span>
-              </div>
-              <p class="cat-card-desc">{cat.meta.description}</p>
-              <span class="cat-card-go">살펴보기 →</span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+                <div class="showcase-body">
+                  <div class="showcase-meta">
+                    <span class="meta-kicker">
+                      {data.showcaseBadge ?? category.ko}
+                    </span>
+                    <span class={`badge status-${status.tone}`}>
+                      <span class="badge-dot" aria-hidden="true"></span>
+                      {status.ko}
+                    </span>
+                  </div>
 
-  <section class="section section-border">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">DEV LOG</span>
-          <h2 class="section-title">최근 개발 및 개선 기록</h2>
-          <p class="section-desc">
-            출시 이후의 문제 해결, 보안·무결성 보강, 아키텍처 의사결정을 기록합니다.
-          </p>
-        </div>
-        <a href="/devlog" class="text-link">모든 기록 보기 →</a>
-      </div>
+                  <h3 class="showcase-title">
+                    <a href={detailHref}>{data.title}</a>
+                  </h3>
 
-      <div class="log-list">
-        {
-          recentLogs.map((entry) => (
-            <a href={`/devlog/${entry.id}`} class="log-row card card-interactive">
-              <div class="log-meta">
-                <time datetime={entry.data.date}>{entry.data.date}</time>
-                <span class="chip">{entry.data.project}</span>
-              </div>
-              <div class="log-body">
-                <h3>{entry.data.title}</h3>
-                <p>{entry.data.summary}</p>
-              </div>
-              <span class="log-arrow" aria-hidden="true">→</span>
-            </a>
-          ))
+                  <p class="showcase-pitch">
+                    {data.showcasePitch ?? data.summary}
+                  </p>
+
+                  <div class="showcase-actions">
+                    <a
+                      href={primaryHref}
+                      target={primaryExternal ? '_blank' : undefined}
+                      rel={primaryExternal ? 'noopener noreferrer' : undefined}
+                      class:list={[
+                        'btn',
+                        'btn-action',
+                        isPrimaryAccent ? 'btn-accent' : 'btn-primary',
+                      ]}
+                    >
+                      {primaryLabel} {primaryExternal ? '↗' : '→'}
+                    </a>
+
+                    {showSecondary ? (
+                      <a href={detailHref} class="btn btn-secondary">
+                        상세 소개
+                      </a>
+                    ) : (
+                      <a
+                        href={SITE.threads}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-secondary"
+                      >
+                        제작 근황 ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })
         }
       </div>
     </div>
@@ -228,35 +228,51 @@ const featuredIndices = ['01', '02', '03'];
   <section class="section section-border section-tinted">
     <div class="container split-band">
       <div class="card band-card">
-        <span class="eyebrow">EXPERIENCE & ACTIVITIES</span>
-        <h2 class="band-title">학업 · 스튜디오 · 프로젝트 이력</h2>
+        <span class="eyebrow">COMMUNITY &amp; UPDATES</span>
+        <h2 class="band-title">신작 소식과 업데이트는 스레드·인스타에서</h2>
         <p class="band-desc">
-          대학교 전공 활동, 공모전·어워드, 현장 업무 분석, 스튜디오 운영까지 축적해 온 활동입니다.
+          낫아웃 밸런스 패치, Project Velka 한정 테스터키 모집, 오후 4시 17분의 방 제작 과정까지
+          실제 플레이 화면과 개발 뒷이야기를 가장 먼저 공유합니다.
         </p>
-        <ul class="mini-timeline">
-          {
-            EXPERIENCE_ITEMS.slice(0, 4).map((item) => (
-              <li>
-                <span class="mini-period">{item.period}</span>
-                <span class="mini-title">{item.organization} — {item.title}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <a href="/experience" class="text-link">전체 이력 보기 →</a>
+        <div class="band-actions">
+          <a
+            href={SITE.threads}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-accent"
+          >
+            Threads 팔로우 ↗
+          </a>
+          <a
+            href={SITE.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            Instagram 릴스 보기 ↗
+          </a>
+          <a href="/contact#tester" class="btn btn-ghost">테스터키 문의 →</a>
+        </div>
       </div>
 
-      <div class="card band-card band-contact">
-        <span class="eyebrow">CONTACT</span>
-        <h2 class="band-title">함께 만들거나 이야기 나누고 싶다면</h2>
+      <div class="card band-card">
+        <span class="eyebrow">FOR COLLABORATORS &amp; RECRUITERS</span>
+        <h2 class="band-title">기술 스택 · 이력 · 개발 아카이브를 찾으시나요?</h2>
         <p class="band-desc">
-          프로젝트 협업, 기술 교류, 채용·산학 문의 등 언제든 편하게 연락 주세요.
+          협업자·채용 담당자분들을 위해 <strong>Skills</strong>, <strong>Experience</strong>,
+          <strong>AIoT · 대학 팀 프로젝트</strong>, <strong>Dev Log</strong>는
+          별도의 <strong>Portfolio &amp; Archive</strong> 공간에 체계적으로 분리해 두었습니다.
         </p>
-        <div class="contact-email">{SITE.email}</div>
+        <div class="archive-chips">
+          <a href="/skills" class="chip-link">Skills</a>
+          <a href="/experience" class="chip-link">Experience</a>
+          <a href="/projects?category=ai-iot" class="chip-link">AI &amp; IoT</a>
+          <a href="/projects?category=university" class="chip-link">University</a>
+          <a href="/devlog" class="chip-link">Dev Log</a>
+        </div>
         <div class="band-actions">
-          <a href={SITE.threads} target="_blank" rel="noopener noreferrer" class="btn btn-accent">Threads 소통 ↗</a>
-          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Instagram ↗</a>
-          <a href="/contact" class="btn btn-secondary">Contact 페이지</a>
+          <a href="/portfolio" class="btn btn-primary">Portfolio / Archive 보기 →</a>
+          <a href="/contact" class="btn btn-secondary">협업 · 연락하기</a>
         </div>
       </div>
     </div>
@@ -265,12 +281,12 @@ const featuredIndices = ['01', '02', '03'];
 
 <style>
   .hero {
-    padding: 72px 0 64px;
+    padding: 68px 0 60px;
   }
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.96fr);
     gap: 40px;
     align-items: center;
   }
@@ -286,27 +302,22 @@ const featuredIndices = ['01', '02', '03'];
   .hero-title {
     margin: 16px 0 14px;
     font-family: var(--font-display);
-    font-size: clamp(2.35rem, 5vw, 3.6rem);
+    font-size: clamp(2.3rem, 4.8vw, 3.45rem);
     font-weight: 700;
-    line-height: 1.12;
+    line-height: 1.14;
     letter-spacing: -0.035em;
   }
 
   .hero-intro {
-    margin: 0 0 14px;
-    font-size: 1.14rem;
+    margin: 0 0 12px;
+    font-size: 1.12rem;
     line-height: 1.55;
     color: var(--ink);
   }
 
-  .hero-affil {
-    color: var(--ink-muted);
-    font-size: 0.98rem;
-  }
-
   .hero-desc {
     margin: 0 0 28px;
-    max-width: 56ch;
+    max-width: 58ch;
     color: var(--ink-secondary);
     font-size: 0.98rem;
   }
@@ -318,87 +329,58 @@ const featuredIndices = ['01', '02', '03'];
     align-items: center;
   }
 
-  .dossier {
+  .btn-lg {
+    padding: 13px 20px;
+    font-size: 0.96rem;
+  }
+
+  .launchpad {
     padding: 22px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
   }
 
-  .dossier-head {
+  .launchpad-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
   }
 
-  .dossier-brand {
+  .launchpad-brand {
     display: flex;
     align-items: center;
     gap: 12px;
   }
 
   .studio-emblem {
-    width: 52px;
-    height: 52px;
+    width: 50px;
+    height: 50px;
     border-radius: 12px;
     object-fit: cover;
     background: #faf8f0;
     border: 1px solid var(--border);
   }
 
-  .dossier-name {
+  .launchpad-name {
     font-weight: 700;
-    font-size: 0.98rem;
+    font-size: 1rem;
     line-height: 1.25;
   }
 
-  .dossier-sub {
+  .launchpad-sub {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: var(--ink-muted);
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.08em;
     margin-top: 2px;
   }
 
-  .dossier-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    padding: 14px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .stat {
-    text-align: center;
-  }
-
-  .stat-val {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.1;
-  }
-
-  .stat-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .dossier-section-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    color: var(--ink-muted);
-    margin-bottom: 10px;
-  }
-
-  .dossier-live ul {
+  .launchpad-list {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -407,158 +389,185 @@ const featuredIndices = ['01', '02', '03'];
     gap: 8px;
   }
 
-  .dossier-live a {
+  .launchpad-list a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 12px;
-    border-radius: 9px;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
     background: var(--bg-subtle);
     border: 1px solid var(--border);
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: border-color 0.15s ease;
+    transition: border-color 0.15s ease, transform 0.15s ease;
   }
 
-  .dossier-live a:hover {
+  .launchpad-list a:hover {
     border-color: var(--accent);
+    transform: translateX(2px);
   }
 
-  .live-meta {
+  .launch-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .launch-cta {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.76rem;
+    font-weight: 600;
     color: var(--accent);
+    white-space: nowrap;
   }
 
-  .dossier-foot {
+  .launchpad-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 0.78rem;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
     color: var(--ink-muted);
-    padding-top: 4px;
   }
 
-  .dossier-foot a {
+  .launchpad-foot a {
     font-family: var(--font-mono);
-    color: var(--ink-secondary);
     font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
   }
 
-  .dossier-foot a:hover {
+  .launchpad-foot a:hover {
     color: var(--accent);
+  }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+  }
+
+  .showcase-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .showcase-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 1200 / 630;
+    overflow: hidden;
+    background: #0d121d;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .showcase-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .showcase-card:hover .showcase-media img {
+    transform: scale(1.025);
+  }
+
+  .media-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #121722, #1b2333);
+    color: #f2f1ec;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .media-index {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(12, 15, 20, 0.78);
+    color: #f2f1ec;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(6px);
+  }
+
+  .showcase-body {
+    padding: 24px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .showcase-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .meta-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .showcase-title {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: 1.48rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .showcase-title a:hover {
+    color: var(--accent);
+  }
+
+  .showcase-pitch {
+    margin: 0 0 22px;
+    font-size: 0.96rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .showcase-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-action {
+    flex: 1 1 170px;
+    padding: 13px 20px;
+    font-size: 0.97rem;
   }
 
   .section-tinted {
     background: var(--bg-subtle);
   }
 
-  .category-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .cat-card {
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .cat-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .cat-card-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1rem;
-  }
-
-  .cat-card-count {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    color: var(--ink-secondary);
-  }
-
-  .cat-card-desc {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--ink-secondary);
-    line-height: 1.55;
-    flex: 1;
-  }
-
-  .cat-card-go {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--accent);
-  }
-
-  .log-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .log-row {
-    padding: 20px 22px;
-    display: grid;
-    grid-template-columns: 180px minmax(0, 1fr) 24px;
-    gap: 18px;
-    align-items: center;
-  }
-
-  .log-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .log-meta time {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--ink-muted);
-  }
-
-  .log-body h3 {
-    margin: 0 0 6px;
-    font-size: 1.08rem;
-    font-weight: 700;
-    line-height: 1.35;
-  }
-
-  .log-body p {
-    margin: 0;
-    font-size: 0.92rem;
-    color: var(--ink-secondary);
-  }
-
-  .log-arrow {
-    color: var(--ink-muted);
-    font-weight: 700;
-    transition: transform 0.15s ease, color 0.15s ease;
-  }
-
-  .log-row:hover .log-arrow {
-    color: var(--accent);
-    transform: translateX(3px);
-  }
-
   .split-band {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 24px;
   }
 
   .band-card {
@@ -571,7 +580,7 @@ const featuredIndices = ['01', '02', '03'];
   .band-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 1.4rem;
+    font-size: 1.38rem;
     line-height: 1.3;
     letter-spacing: -0.02em;
   }
@@ -580,50 +589,33 @@ const featuredIndices = ['01', '02', '03'];
     margin: 0;
     font-size: 0.94rem;
     color: var(--ink-secondary);
+    line-height: 1.68;
   }
 
-  .mini-timeline {
-    list-style: none;
-    margin: 4px 0 6px;
-    padding: 0;
+  .archive-chips {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
   }
 
-  .mini-timeline li {
-    display: grid;
-    grid-template-columns: 88px 1fr;
-    gap: 10px;
-    font-size: 0.89rem;
-    align-items: baseline;
-  }
-
-  .mini-period {
+  .chip-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 7px;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--ink-muted);
-  }
-
-  .mini-title {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  .band-contact {
-    justify-content: space-between;
-  }
-
-  .contact-email {
-    font-family: var(--font-mono);
-    font-size: 1.05rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    padding: 14px 16px;
-    border-radius: 10px;
     background: var(--bg-subtle);
     border: 1px solid var(--border);
-    color: var(--ink);
-    word-break: break-all;
+    color: var(--ink-secondary);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .chip-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
   .band-actions {
@@ -631,17 +623,12 @@ const featuredIndices = ['01', '02', '03'];
     gap: 10px;
     flex-wrap: wrap;
     margin-top: auto;
+    padding-top: 6px;
   }
 
   @media (max-width: 980px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .category-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
+    .hero-grid,
+    .showcase-grid,
     .split-band {
       grid-template-columns: 1fr;
     }
@@ -652,17 +639,8 @@ const featuredIndices = ['01', '02', '03'];
       padding: 48px 0 44px;
     }
 
-    .category-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .log-row {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .log-arrow {
-      display: none;
+    .showcase-body {
+      padding: 20px;
     }
   }
 </style>

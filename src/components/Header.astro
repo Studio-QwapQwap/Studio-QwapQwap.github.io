@@ -2,8 +2,16 @@
 import { NAV_ITEMS, SITE } from '../data/site';
 
 const pathname = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+const PORTFOLIO_PREFIXES = ['/portfolio', '/projects', '/skills', '/experience', '/devlog'];
+const isActive = (href: string) => {
+  if (href === '/') return pathname === '/';
+  if (href === '/portfolio') {
+    return PORTFOLIO_PREFIXES.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    );
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
 ---
 
 <header class="site-header">

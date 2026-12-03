@@ -8,6 +8,19 @@ status: 'released'
 featured: true
 featuredOrder: 1
 featuredTag: '01 · 실제 출시 및 운영'
+showcase: true
+showcaseOrder: 1
+showcaseBadge: '무료 웹 게임 · 바로 플레이'
+showcasePitch: '전국 91개 고교 야구부 선수 육성부터 신인 드래프트, KBO 1·2·3군 구단 운영(GM)까지 설치 없이 브라우저에서 바로 즐겨보세요.'
+ctaLabel: '바로 플레이'
+ctaHref: 'https://not-out.studio-qwapqwap.workers.dev/#/'
+ctaExternal: true
+seoTitle: '낫아웃 (Not Out) - 무료 웹 야구 선수 육성 & KBO GM 시뮬레이션 | 스튜디오 쾁쾁'
+seoDescription: '설치 없이 브라우저에서 바로 즐기는 고교야구 선수 육성 & KBO 구단 운영(GM) 시뮬레이션 게임. 스튜디오 쾁쾁에서 무료로 플레이하세요.'
+ogTitle: '낫아웃 (Not Out) - 무료 웹 야구 시뮬레이션'
+ogDescription: '전국 91개 고교 야구부부터 KBO 구단 운영까지, 설치 없이 바로 플레이!'
+ogImage: '/images/projects/not-out-banner.png'
+ogImageAlt: '낫아웃 (Not Out) — 고교 야구선수 육성 & KBO 구단 운영 웹 시뮬레이션 게임 배너'
 order: 1
 period: '2025 — 현재 (v2.51.4 운영 중)'
 team: '개인 개발 · 스튜디오 쾁쾁'

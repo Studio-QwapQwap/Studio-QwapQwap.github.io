@@ -23,12 +23,34 @@ const { Content } = await render(project);
 const { data } = project;
 const category = CATEGORY_META[data.category];
 const status = STATUS_META[data.status];
+
+const resolvedSeoTitle = data.seoTitle ?? `${data.title} — ${SITE.brand}`;
+const resolvedSeoDesc = data.seoDescription ?? data.summary;
+const resolvedOgTitle = data.ogTitle ?? `${data.title} | ${SITE.brand}`;
+const resolvedOgDesc = data.ogDescription ?? data.subtitle;
+const resolvedOgImage =
+  data.ogImage ?? (data.coverStyle === 'photo' && data.cover ? data.cover : undefined);
+const resolvedOgAlt =
+  data.ogImageAlt ?? `${data.title} — ${data.subtitle}`;
+
+const primaryHref = data.ctaHref ?? data.demoUrl;
+const primaryIsExternal =
+  data.ctaExternal ?? Boolean(primaryHref && primaryHref.startsWith('http'));
+const primaryLabel =
+  data.ctaLabel ?? (data.demoUrl ? '라이브 서비스 체험' : undefined);
+const showPrimaryBtn =
+  Boolean(primaryHref && primaryLabel) &&
+  primaryHref !== `/projects/${project.id}/` &&
+  primaryHref !== `/projects/${project.id}`;
 ---
 
 <BaseLayout
-  title={`${data.title} — Projects | ${SITE.brand}`}
-  description={data.summary}
-  ogImage={data.coverStyle === 'photo' && data.cover ? data.cover : undefined}
+  title={resolvedSeoTitle}
+  description={resolvedSeoDesc}
+  ogTitle={resolvedOgTitle}
+  ogDescription={resolvedOgDesc}
+  ogImage={resolvedOgImage}
+  ogAlt={resolvedOgAlt}
 >
   <article>
     <header class="detail-hero">
@@ -48,14 +70,14 @@ const status = STATUS_META[data.status];
 
         <div class="detail-actions">
           {
-            data.demoUrl && (
+            showPrimaryBtn && primaryHref && primaryLabel && (
               <a
-                href={data.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={primaryHref}
+                target={primaryIsExternal ? '_blank' : undefined}
+                rel={primaryIsExternal ? 'noopener noreferrer' : undefined}
                 class="btn btn-accent"
               >
-                라이브 서비스 체험 ↗
+                {primaryLabel} {primaryIsExternal ? '↗' : '→'}
               </a>
             )
           }
@@ -91,6 +113,13 @@ const status = STATUS_META[data.status];
               {data.coverDark && (
                 <img src={data.coverDark} alt={`${data.title} 로고`} class="brand-dark" />
               )}
+            </figure>
+          )
+        }
+        {
+          !data.cover && data.ogImage && (
+            <figure class="detail-cover card">
+              <img src={data.ogImage} alt={resolvedOgAlt} />
             </figure>
           )
         }
