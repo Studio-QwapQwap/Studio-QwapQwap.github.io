@@ -11,7 +11,7 @@ featuredTag: '03 · 게임 기획 및 개발'
 showcase: true
 showcaseOrder: 3
 showcaseBadge: 'PC 미스터리 호러 · 데모 테스트 중'
-showcasePitch: '살짝 오싹하지만 호기심을 참을 수 없는 분들을 위해 만들고 있어요! 닫힌 공간 속 규칙을 눈치채고, CCTV와 단서·인물 대화를 모아 숨겨진 진실을 추리해 보세요.'
+showcasePitch: '으르렁… 살짝 오싹하지만 호기심을 못 참겠다면 여기다요! 닫힌 공간 속 규칙을 파악해서 살아남고, CCTV랑 단서·인물 대화를 모아 진실을 추리해보시라요!'
 ctaLabel: '테스터키 신청'
 ctaHref: '/contact?topic=velka-tester#tester'
 ctaExternal: false
