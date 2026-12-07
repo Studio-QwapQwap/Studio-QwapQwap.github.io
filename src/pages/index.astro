@@ -68,56 +68,66 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
         </div>
       </div>
 
-      <aside class="launchpad card" aria-label="바로 즐기기">
-        <div class="launchpad-head">
-          <div class="launchpad-brand">
-            <img
-              src="/images/brand/studio-qwapqwap-logo.jpg"
-              alt="스튜디오 쾁쾁 로고"
-              class="studio-emblem"
-              width="50"
-              height="50"
-            />
-            <div>
-              <div class="launchpad-name">{SITE.studio}</div>
-              <div class="launchpad-sub">왕왕! 바로 놀아보시라요~</div>
+      <div class="hero-side">
+        <img
+          class="hero-banner"
+          src="/images/banners/studio.jpg"
+          alt="노란 블록을 물고 작업대에 앉아 있는 쾁쾁이"
+          width="1200"
+          height="630"
+          fetchpriority="high"
+        />
+        <aside class="launchpad card" aria-label="바로 즐기기">
+          <div class="launchpad-head">
+            <div class="launchpad-brand">
+              <img
+                src="/images/brand/studio-qwapqwap-logo.jpg"
+                alt="스튜디오 쾁쾁 로고"
+                class="studio-emblem"
+                width="50"
+                height="50"
+              />
+              <div>
+                <div class="launchpad-name">{SITE.studio}</div>
+                <div class="launchpad-sub">왕왕! 바로 놀아보시라요~</div>
+              </div>
             </div>
+            <span class="badge status-emerald">
+              <span class="badge-dot" aria-hidden="true"></span>
+              4개 물어왔다요!
+            </span>
           </div>
-          <span class="badge status-emerald">
-            <span class="badge-dot" aria-hidden="true"></span>
-            4개 물어왔다요!
-          </span>
-        </div>
 
-        <ul class="launchpad-list">
-          {
-            showcaseProducts.map((item) => {
-              const href = item.data.ctaHref ?? item.data.demoUrl ?? `/projects/${item.id}/`;
-              const isExt = item.data.ctaExternal ?? href.startsWith('http');
-              const meta = quickLaunchMeta[item.id] ?? { emoji: '✨', action: '보기 →' };
-              return (
-                <li>
-                  <a
-                    href={href}
-                    target={isExt ? '_blank' : undefined}
-                    rel={isExt ? 'noopener noreferrer' : undefined}
-                  >
-                    <span class="launch-title">
-                      <span aria-hidden="true">{meta.emoji}</span> {item.data.title}
-                    </span>
-                    <span class="launch-cta">{meta.action}</span>
-                  </a>
-                </li>
-              );
-            })
-          }
-        </ul>
+          <ul class="launchpad-list">
+            {
+              showcaseProducts.map((item) => {
+                const href = item.data.ctaHref ?? item.data.demoUrl ?? `/projects/${item.id}/`;
+                const isExt = item.data.ctaExternal ?? href.startsWith('http');
+                const meta = quickLaunchMeta[item.id] ?? { emoji: '✨', action: '보기 →' };
+                return (
+                  <li>
+                    <a
+                      href={href}
+                      target={isExt ? '_blank' : undefined}
+                      rel={isExt ? 'noopener noreferrer' : undefined}
+                    >
+                      <span class="launch-title">
+                        <span aria-hidden="true">{meta.emoji}</span> {item.data.title}
+                      </span>
+                      <span class="launch-cta">{meta.action}</span>
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
 
-        <div class="launchpad-foot">
-          <span>기술 스택 · 이력 · 개발 기록이 궁금하냐요?</span>
-          <a href="/portfolio">Portfolio →</a>
-        </div>
-      </aside>
+          <div class="launchpad-foot">
+            <span>기술 스택 · 이력 · 개발 기록이 궁금하냐요?</span>
+            <a href="/portfolio">Portfolio →</a>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -290,6 +300,19 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
     grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.96fr);
     gap: 40px;
     align-items: center;
+  }
+
+  .hero-side {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .hero-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
   }
 
   .pulse-dot {

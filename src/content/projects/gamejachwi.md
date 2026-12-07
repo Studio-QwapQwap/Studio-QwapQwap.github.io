@@ -19,7 +19,7 @@ seoTitle: '겜자취 (GameJachwi) - 게임 박물관 & 나만의 게임 컬렉�
 seoDescription: '레트로 콘솔부터 최신 타이틀까지 게임·플랫폼·제작사를 탐색하고 나만의 게임 수집장을 기록·공유하는 웹 서비스 겜자취를 무료로 체험해 보세요.'
 ogTitle: '겜자취 (GameJachwi) - 게임 박물관 & 개인 수집장'
 ogDescription: '게임·콘솔·제작사 통합 아카이브와 나만의 게임 컬렉션 기록, 브라우저에서 바로 체험하기!'
-ogImage: '/images/og/og-gamejachwi.png'
+ogImage: '/images/banners/gamejachwi.jpg'
 ogImageAlt: '겜자취 (GameJachwi) — 게임 박물관과 나만의 게임 수집장 웹 서비스 배너'
 order: 2
 period: '2026 — 현재'
@@ -42,10 +42,9 @@ highlights:
   - '게임 · 플랫폼 · 개발사/유통사 통합 아카이브 및 다중 검색'
   - 'IGDB API 동기화 및 한국어 자동 번역 스크립트 파이프라인'
   - '비공개/공개 스토리지 버킷 분리와 프로필 공개 범위 서버 측 검증'
-cover: '/images/projects/gamejachwi-lockup-light.svg'
-coverDark: '/images/projects/gamejachwi-lockup-dark.svg'
-coverStyle: 'brand'
 accent: '#3b82f6'
+cover: '/images/banners/gamejachwi.jpg'
+coverStyle: 'photo'
 monogram: 'GJ'
 demoUrl: 'https://gamejachwi.studio-qwapqwap.workers.dev/'
 ---

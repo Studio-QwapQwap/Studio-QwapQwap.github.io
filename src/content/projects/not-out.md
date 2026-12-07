@@ -19,7 +19,7 @@ seoTitle: '낫아웃 (Not Out) - 무료 웹 야구 선수 육성 & KBO GM 시뮬
 seoDescription: '설치 없이 브라우저에서 바로 즐기는 고교야구 선수 육성 & KBO 구단 운영(GM) 시뮬레이션 게임. 스튜디오 쾁쾁에서 무료로 플레이하세요.'
 ogTitle: '낫아웃 (Not Out) - 무료 웹 야구 시뮬레이션'
 ogDescription: '전국 91개 고교 야구부부터 KBO 구단 운영까지, 설치 없이 바로 플레이!'
-ogImage: '/images/projects/not-out-banner.png'
+ogImage: '/images/banners/not-out.jpg'
 ogImageAlt: '낫아웃 (Not Out) — 고교 야구선수 육성 & KBO 구단 운영 웹 시뮬레이션 게임 배너'
 order: 1
 period: '2025 — 현재 (v2.51.4 운영 중)'
@@ -43,9 +43,9 @@ highlights:
   - '고교 육성(91개교) → 신인 드래프트 → 프로 GM 세계관 연동'
   - '서버 HMAC-SHA256 서명 기반 .notout 밀봉 세이브 및 위변조 차단'
   - 'D1 기반 플레이 타임·D1/D7 코호트 재방문율 운영 대시보드 구축'
-cover: '/images/projects/not-out-banner.png'
-coverStyle: 'photo'
 accent: '#10b981'
+cover: '/images/banners/not-out.jpg'
+coverStyle: 'photo'
 monogram: 'NO'
 demoUrl: 'https://not-out.studio-qwapqwap.workers.dev/#/'
 ---

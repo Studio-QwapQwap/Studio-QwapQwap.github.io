@@ -19,7 +19,7 @@ seoTitle: 'Project Velka (프로젝트 벨카) - 2.5D 쿼터뷰 미스터리 호
 seoDescription: '규칙 기반 생존과 CCTV·현장 조사, 다중 인물 추론을 결합한 Godot 2.5D 쿼터뷰 PC 미스터리 호러 게임. 스튜디오 쾁쾁에서 데모 테스터키를 신청하세요.'
 ogTitle: 'Project Velka - 2.5D 쿼터뷰 미스터리 호러 게임'
 ogDescription: '규칙을 파악해 생존하고 단서로 진실을 추론하라. Windows PC 데모 테스터 모집 중!'
-ogImage: '/images/og/og-project-velka.png'
+ogImage: '/images/banners/project-velka.jpg'
 ogImageAlt: 'Project Velka (프로젝트 벨카) — 2.5D 쿼터뷰 미스터리 호러 게임 배너'
 order: 3
 period: '2025 — 현재 (Demo V0.35.0 제작)'
@@ -39,9 +39,9 @@ highlights:
   - 'CharacterBody3D 기반 2.5D 쿼터뷰 탐색과 분위기 연출'
   - '규칙 기반 생존 · CCTV/단서 조사 · 다중 인물 대화 시스템'
   - 'Windows PC 실행 가능한 V0.35.0 데모 빌드 패키징'
-cover: '/images/projects/velka-bg.png'
-coverStyle: 'photo'
 accent: '#9f1239'
+cover: '/images/banners/project-velka.jpg'
+coverStyle: 'photo'
 monogram: 'VLK'
 screenshots:
   - src: '/images/projects/velka-logo.png'
