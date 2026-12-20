@@ -1,12 +1,12 @@
 ---
-title: 'ReptiLume (Geckora)'
+title: 'ReptiLume'
 englishTitle: 'REPTILUME'
 subtitle: 'Arduino UNO R4 WiFi · Firebase · Flutter · 온디바이스 AI 기반 파충류 사육환경 AIoT 모니터'
 summary: '단일 DHT11 센서와 RGB LED의 하드웨어 제약을 303종 파충류 사육 기준표, 온디바이스 선형 회귀 잔차 이상 감지, 원격 LED 제어 앱으로 보완한 대학 AIoT 팀 프로젝트입니다.'
 category: 'university'
 status: 'completed'
 featured: false
-order: 11
+order: 9
 period: '2026'
 team: '대학 팀 프로젝트 (동서대학교 소프트웨어전공)'
 roles:
@@ -24,7 +24,7 @@ stack:
 highlights:
   - 'UNO R4 WiFi ↔ Firebase RTDB ↔ Flutter 실시간 양방향 동기화'
   - '303종 파충류 한글·영문·학명 사육 조건 데이터베이스 내장'
-  - '선형 회귀 잔차 기반 온디바이스 AI 이상 감지 및 합성 시계열 재현 테스트'
+  - '60분 실측 관측(MAE 온도 0.13°C·습도 0.42%p) 및 가상 급변 실험(9회) 온디바이스 회귀 잔차 검증'
 cover: '/images/screenshots/reptilume-home.png'
 coverStyle: 'photo'
 accent: '#059669'
@@ -44,7 +44,7 @@ screenshots:
 
 ## 1. 프로젝트 개요
 
-**ReptiLume (구 Geckora)**는 파충류 사육장의 온도·습도 센서 데이터를 실시간으로 수집하고, 사육 중인 종(303종)의 적정 환경 기준과 비교해 이상 징후를 감지하며 조명(핫존/쿨존 시뮬레이션 LED)을 원격 제어할 수 있는 **AIoT 모니터링 시스템**입니다.
+**ReptiLume**는 파충류 사육장의 온도·습도 센서 데이터를 실시간으로 수집하고, 사육 중인 종(303종)의 적정 환경 기준과 비교해 이상 징후를 감지하며 조명(핫존/쿨존 시뮬레이션 LED)을 원격 제어할 수 있는 **AIoT 모니터링 시스템**입니다.
 
 ## 2. 개발 배경
 
@@ -70,7 +70,7 @@ screenshots:
 ## 6. 개발 성과
 
 - **하드웨어-클라우드-앱 엔드투엔드 완성**: 실제 보드 배선과 펌웨어, Firebase 검증 규칙, 웹·모바일 Flutter 앱까지 끊김 없이 연동했습니다.
-- **재현 가능한 온디바이스 AI 검증**: 합성 시계열 데이터셋에 대한 단위 테스트(`synthetic_replay_test.dart`)로 이상 감지 성능을 정량 검증하고 논문 자료로 정리했습니다.
+- **재현 가능한 온디바이스 AI 검증 및 논문 정리**: 60분 실측 관측 구간(초기 12건 학습 + 48시점 평가, MAE 온도 0.13°C · 상대습도 0.42%p)과 가상 급변 실험 9회를 수행해 단순선형회귀 잔차 기반 이상 감지(`3s` 및 최소 임계폭 기준)의 동작과 한계를 정량 검증하고 논문 자료로 정리했습니다.
 
 ## 7. 시연 및 참고 링크
 

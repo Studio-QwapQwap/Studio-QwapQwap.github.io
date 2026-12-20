@@ -6,9 +6,9 @@ summary: 'AI 기반 인터랙티브 텍스트 플레이로 핵심 재미와 게�
 category: 'game'
 status: 'planning'
 featured: false
-order: 5
+order: 11
 period: '2026 — 기획 단계'
-team: '개인 기획 · 스튜디오 쾁쾁'
+team: '개인 기획'
 roles:
   - '게임 콘셉트 · 세계관 기획'
   - '상점 운영 루프 · 경제 시스템 설계'
@@ -53,4 +53,4 @@ monogram: 'EMP'
 
 ## 7. 시연 및 참고 링크
 
-- 현재 기획 단계(`Planning`)이며, 세부 시나리오와 사업화 기획은 내부 문서에서 별도 관리 중입니다.
+- 현재 기획 단계(`Planning`)이며, 세부 시나리오와 시스템 밸런스 초안은 내부 문서에서 다듬고 있습니다.

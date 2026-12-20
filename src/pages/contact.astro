@@ -12,8 +12,8 @@ import { SITE } from '../data/site';
       <span class="eyebrow">CONTACT</span>
       <h1 class="page-title">연락 및 채널</h1>
       <p class="page-lead">
-        프로젝트 협업, 게임·웹 개발 관련 교류, 채용 및 산학 문의는 이메일이나 GitHub를 통해
-        편하게 연락해 주세요.
+        프로젝트 관련 질문, 게임·웹 개발 교류, 협업이나 테스트 피드백은 이메일이나 GitHub,
+        SNS를 통해 편하게 연락해 주세요.
       </p>
     </div>
   </section>
@@ -28,7 +28,7 @@ import { SITE } from '../data/site';
           </div>
           <span class="badge status-blue">
             <span class="badge-dot" aria-hidden="true"></span>
-            Demo V0.35.0
+            Demo v0.39.1
           </span>
         </div>
         <p>
@@ -100,11 +100,11 @@ import { SITE } from '../data/site';
         </div>
       </div>
 
-      <div class="card contact-card">
-        <span class="eyebrow">GITHUB & STUDIO</span>
+      <div class="card contact-card contact-wide">
+        <span class="eyebrow">GITHUB</span>
         <h2>개발 채널</h2>
-        <p>스튜디오 쾁쾁의 공개 포트폴리오와 모든 서비스·게임 저장소를 통합 운영합니다.</p>
-        <div class="channel-list">
+        <p>공개 프로젝트, 오픈소스 도구, 포트폴리오 저장소를 GitHub에서 관리합니다.</p>
+        <div class="live-grid">
           <a
             href={SITE.githubStudio}
             target="_blank"
@@ -132,34 +132,78 @@ import { SITE } from '../data/site';
         </div>
       </div>
 
-      <div class="card contact-card">
-        <span class="eyebrow">LIVE SERVICES</span>
-        <h2>바로 체험할 수 있는 라이브 서비스</h2>
-        <p>별도 설치 없이 브라우저에서 바로 체험할 수 있습니다.</p>
-        <div class="channel-list">
+      <div class="card contact-card contact-wide">
+        <span class="eyebrow">LIVE PLAYABLE &amp; SERVICES</span>
+        <h2>바로 체험할 수 있는 게임 &amp; 웹 서비스</h2>
+        <p>별도 설치 없이 브라우저에서 바로 열어볼 수 있습니다.</p>
+        <div class="live-grid">
           <a
-            href="https://not-out.studio-qwapqwap.workers.dev/"
+            href="https://not-out.studio-qwapqwap.workers.dev/#/"
             target="_blank"
             rel="noopener noreferrer"
             class="channel-row"
           >
             <div>
               <strong>⚾ 낫아웃 (Not Out)</strong>
-              <span>고교 선수 육성 & KBO 기반 구단 운영 시뮬레이션</span>
+              <span>고교 선수 육성 &amp; KBO 기반 구단 운영 시뮬레이션</span>
             </div>
-            <span>체험 ↗</span>
+            <span>플레이 ↗</span>
           </a>
           <a
-            href="https://gamejachwi.studio-qwapqwap.workers.dev/"
+            href="https://gamejachwi.com/"
             target="_blank"
             rel="noopener noreferrer"
             class="channel-row"
           >
             <div>
-              <strong>🕹️ 겜자취 (GameJachwi)</strong>
-              <span>게임 정보 아카이브 및 개인 게임 컬렉션 플랫폼</span>
+              <strong>🕹️ 겜자취 (gamejachwi.com)</strong>
+              <span>게임 위키 · 나만의 다락(컬렉션) · 국내 게임 거래</span>
             </div>
-            <span>체험 ↗</span>
+            <span>방문 ↗</span>
+          </a>
+          <a
+            href="/boss-cuisine/"
+            class="channel-row"
+          >
+            <div>
+              <strong>🍳 오늘의 식재료는 보스입니다!</strong>
+              <span>Unity WebGL 9:16 세로형 리듬 액션 요리 게임</span>
+            </div>
+            <span>플레이 →</span>
+          </a>
+          <a
+            href="https://studio-qwapqwap.github.io/talemoa/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="channel-row"
+          >
+            <div>
+              <strong>🎲 테모아 (TaleMoa)</strong>
+              <span>오리지널 TRPG·머더 미스터리 13편 &amp; 3D 주사위 테이블</span>
+            </div>
+            <span>열기 ↗</span>
+          </a>
+          <a
+            href="/play/room-0417/"
+            class="channel-row"
+          >
+            <div>
+              <strong>🚪 오후 4시 17분의 방</strong>
+              <span>단일 HTML 4방향 탐색 서사형 방탈출 웹 게임</span>
+            </div>
+            <span>입장 →</span>
+          </a>
+          <a
+            href="https://github.com/Studio-QwapQwap/qwapqwap-scenario-skill"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="channel-row"
+          >
+            <div>
+              <strong>🧩 쾁쾁 시나리오 스킬 (Open Source)</strong>
+              <span>게임·TRPG·머더 미스터리 서사 설계·Python 검증 스킬 (MIT)</span>
+            </div>
+            <span>GitHub ↗</span>
           </a>
         </div>
       </div>

@@ -6,9 +6,9 @@ summary: '붕괴 이후의 현재와 멸망 직전의 과거를 오가며 자원
 category: 'game'
 status: 'planning'
 featured: false
-order: 6
+order: 12
 period: '2026 — 초기 기획'
-team: '개인 기획 · 스튜디오 쾁쾁'
+team: '개인 기획'
 roles:
   - '세계관 · 시간선 인과 구조 기획'
   - '생존 · 탐색 루프 초안 설계'

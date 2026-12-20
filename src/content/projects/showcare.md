@@ -6,7 +6,7 @@ summary: '온도·습도·조명 등 전시 및 보관 환경 데이터를 실�
 category: 'ai-iot'
 status: 'planning'
 featured: false
-order: 10
+order: 14
 period: '2026 — 기획 · 설계'
 team: 'AIoT 기획 프로젝트'
 roles:
@@ -54,4 +54,4 @@ monogram: 'SHC'
 
 ## 7. 시연 및 참고 링크
 
-- 현재 기획·설계(`Planning`) 단계이며, 관련 구현 레퍼런스는 [ReptiLume (Geckora)](/projects/reptilume)에서 확인할 수 있습니다.
+- 현재 기획·설계(`Planning`) 단계이며, 관련 구현 레퍼런스는 [ReptiLume](/projects/reptilume)에서 확인할 수 있습니다.

@@ -4,9 +4,9 @@ englishTitle: 'KKEUTDAM'
 subtitle: '동네 마감 음식·손질 식재료 픽업 거래를 3자 상태 전이로 구현한 모바일 웹 프로토타입'
 summary: '구매자·판매자·관리자 3가지 역할을 모두 연결해 예약·픽업·QR 수령 확인·판매자 심사·정산·품질 신고까지 검증할 수 있는 대학 팀 프로젝트 모바일 앱 체험판입니다.'
 category: 'university'
-status: 'prototype'
+status: 'completed'
 featured: false
-order: 12
+order: 10
 period: '2026'
 team: '대학 팀 프로젝트 (동서대학교 소프트웨어전공)'
 roles:
@@ -26,7 +26,6 @@ highlights:
 coverStyle: 'poster'
 accent: '#ea580c'
 monogram: 'KKD'
-demoUrl: 'https://kkeutdam-neighborhood-pickup.studio-qwapqwap.chatgpt.site'
 ---
 
 ## 1. 프로젝트 개요
@@ -55,9 +54,9 @@ demoUrl: 'https://kkeutdam-neighborhood-pickup.studio-qwapqwap.chatgpt.site'
 
 ## 6. 개발 성과
 
-- **엔드투엔드 체험판 배포**: 서버 없이도 구매자·판매자·관리자 전 과정을 일관된 상태로 시연할 수 있는 공개 체험판을 배포했습니다.
+- **엔드투엔드 프로토타입 구현 완료**: 별도 백엔드 없이도 구매자·판매자·관리자 전 과정을 일관된 상태로 시연·검증할 수 있는 독립 실행 모바일 웹 앱을 완성했습니다.
 - **상태 전이 무결성 검증**: 주문 취소 시 재고 복원, 심사 거절 후 재신청, 정산 반영 등 핵심 비즈니스 로직을 자동 테스트로 검증했습니다.
 
-## 7. 시연 및 참고 링크
+## 7. 프로젝트 상태
 
-- 라이브 체험판: [끝담 모바일 웹 체험하기](https://kkeutdam-neighborhood-pickup.studio-qwapqwap.chatgpt.site)
+- 대학 팀 프로젝트로 개발을 완료한 작업물입니다. (별도 공개 서버는 운영하지 않으며, 구현 범위와 상태 전이 설계 기록을 중심으로 정리했습니다.)

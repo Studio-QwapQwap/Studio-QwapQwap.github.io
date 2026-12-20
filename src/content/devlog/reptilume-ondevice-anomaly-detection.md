@@ -1,7 +1,7 @@
 ---
 title: 'ReptiLume: 단일 DHT11 센서의 제약을 온디바이스 선형 회귀 잔차 분석으로 보완하기'
 date: '2026-12-01'
-project: 'ReptiLume (Geckora)'
+project: 'ReptiLume'
 projectSlug: 'reptilume'
 tags: ['AIoT', 'Flutter', 'Arduino', 'Firebase', 'Anomaly Detection']
 summary: '저가형 단일 온습도 센서와 시뮬레이션 LED 환경에서 실시간 제어 동기화와 온디바이스 이상 감지 재현 실험을 설계한 과정을 정리했습니다.'

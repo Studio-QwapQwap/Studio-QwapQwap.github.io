@@ -5,8 +5,10 @@ import { SITE } from '../data/site';
 const FLAGSHIP_SLUGS = new Set([
   'not-out',
   'gamejachwi',
-  'project-velka',
+  'boss-cuisine',
+  'trpg-platform',
   'room-0417',
+  'project-velka',
 ]);
 
 function normalizeUrl(path: string): string {
@@ -26,6 +28,8 @@ export const GET: APIRoute = async () => {
 
   const staticRoutes: Array<{ path: string; priority: string; changefreq: string }> = [
     { path: '/', priority: '1.0', changefreq: 'weekly' },
+    { path: '/boss-cuisine', priority: '0.9', changefreq: 'monthly' },
+    { path: '/play/room-0417', priority: '0.85', changefreq: 'monthly' },
     { path: '/portfolio', priority: '0.85', changefreq: 'weekly' },
     { path: '/projects', priority: '0.85', changefreq: 'weekly' },
     { path: '/about', priority: '0.75', changefreq: 'monthly' },
@@ -46,12 +50,7 @@ export const GET: APIRoute = async () => {
       loc: normalizeUrl(`/projects/${project.id}`),
       lastmod: today,
       changefreq: FLAGSHIP_SLUGS.has(project.id) ? 'weekly' : 'monthly',
-      priority:
-        project.id === 'not-out' || project.id === 'gamejachwi' || project.id === 'project-velka'
-          ? '0.9'
-          : project.id === 'room-0417'
-            ? '0.85'
-            : '0.7',
+      priority: FLAGSHIP_SLUGS.has(project.id) ? '0.9' : '0.7',
     })),
     ...devlogs.map((entry) => ({
       loc: normalizeUrl(`/devlog/${entry.id}`),
@@ -81,4 +80,3 @@ ${entries
     },
   });
 };
-

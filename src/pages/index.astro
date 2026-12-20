@@ -13,9 +13,11 @@ const showcaseProducts = allProjects
 
 const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
   'not-out': { emoji: '⚾', action: '바로 플레이 ↗' },
-  gamejachwi: { emoji: '🕹️', action: '체험해보시라요 ↗' },
-  'project-velka': { emoji: '🔑', action: '테스터키 신청 →' },
+  gamejachwi: { emoji: '🕹️', action: '다락 구경 ↗' },
+  'boss-cuisine': { emoji: '🍳', action: '주방 입장 →' },
+  'trpg-platform': { emoji: '🎲', action: '서고 열기 ↗' },
   'room-0417': { emoji: '🚪', action: '방에 들어가기 →' },
+  'project-velka': { emoji: '🔑', action: '테스터키 신청 →' },
 };
 ---
 
@@ -33,10 +35,11 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
           <strong>{SITE.studio}</strong>이다요! 🐾
         </p>
         <p class="hero-desc">
-          설치 없이 브라우저에서 바로 노는 야구 게임 <strong>《낫아웃》</strong>부터,
-          게임 추억을 차곡차곡 모으는 <strong>《겜자취》</strong>, 살짝 오싹한 규칙을 추리하는
-          <strong>《Project Velka》</strong>, 멈춘 방의 기억을 찾는 <strong>《오후 4시 17분의 방》</strong>까지
-          — 쾁쾁이가 열심히 물어온 놀거리들, 편하게 구경하고 놀다 가시라요~
+          설치 없이 브라우저에서 바로 노는 야구 게임 <strong>《낫아웃》</strong>,
+          게임 위키와 나만의 다락 <strong>《겜자취》</strong>, 프라이팬으로 보스를 요리하는
+          <strong>《오늘의 식재료는 보스입니다!》</strong>, 3D 주사위 테이블탑 서고
+          <strong>《테모아》</strong>, 방탈출 웹 게임 <strong>《오후 4시 17분의 방》</strong>,
+          2.5D 미스터리 호러 <strong>《Project Velka》</strong>까지 — 쾁쾁이가 물어온 놀거리들, 편하게 놀다 가시라요~
         </p>
 
         <div class="hero-actions">
@@ -94,7 +97,7 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
             </div>
             <span class="badge status-emerald">
               <span class="badge-dot" aria-hidden="true"></span>
-              4개 물어왔다요!
+              {showcaseProducts.length}개 물어왔다요!
             </span>
           </div>
 
@@ -158,7 +161,7 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
             const showSecondary = primaryHref !== detailHref;
             const visualSrc = data.ogImage ?? data.cover;
             const visualAlt = data.ogImageAlt ?? `${data.title} 대표 화면`;
-            const isPrimaryAccent = idx < 3;
+            const isPrimaryAccent = data.status === 'released';
 
             return (
               <article class="showcase-card card card-interactive">
@@ -242,7 +245,7 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
         <span class="eyebrow">SAY HI TO QWAPQWAP</span>
         <h2 class="band-title">새 소식이랑 만드는 이야기는 스레드·인스타에 올린다요!</h2>
         <p class="band-desc">
-          낫아웃 새 패치 소식, Project Velka 한정 테스터키 모집, 오후 4시 17분의 방 다듬는 과정까지
+          낫아웃 3D 구장 업데이트, 오늘의 식재료는 보스입니다!·테모아 새 소식, Project Velka 데모 테스터키 모집까지
           스레드랑 인스타에서 왕왕 떠들고 있다요~ 놀러 와서 편하게 말 걸어주시라요!
         </p>
         <div class="band-actions">
@@ -267,12 +270,12 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
       </div>
 
       <div class="card band-card">
-        <span class="eyebrow">FOR COLLABORATORS &amp; RECRUITERS</span>
-        <h2 class="band-title">기술 스택 · 이력 · 개발 아카이브가 궁금하냐요?</h2>
+        <span class="eyebrow">PORTFOLIO &amp; DEV ARCHIVE</span>
+        <h2 class="band-title">기술 스택 · 개발 기록 · 전체 작업물이 궁금하냐요?</h2>
         <p class="band-desc">
-          협업이나 채용, 진지한 기술 이야기를 찾으신다면 여기로 오시라요~ <strong>Skills</strong>, <strong>Experience</strong>,
-          <strong>AIoT · 대학 팀 프로젝트</strong>, <strong>Dev Log</strong>는
-          차분하게 정리된 <strong>Portfolio &amp; Archive</strong> 공간에 따로 모아뒀다요!
+          어떻게 만들었는지, 어떤 기술을 썼는지 궁금하다면 여기로 오시라요~ <strong>Skills</strong>, <strong>Experience</strong>,
+          <strong>오픈소스 · AIoT · 대학 팀 프로젝트</strong>, <strong>Dev Log</strong>는
+          차분하게 정리된 <strong>Portfolio &amp; Archive</strong> 공간에 모아뒀다요!
         </p>
         <div class="archive-chips">
           <a href="/skills" class="chip-link">Skills</a>
@@ -408,17 +411,19 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
   .launchpad-list a {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
-    padding: 11px 14px;
+    gap: 6px;
+    height: 100%;
+    padding: 10px 12px;
     border-radius: 10px;
     background: var(--bg-subtle);
     border: 1px solid var(--border);
@@ -427,18 +432,19 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
 
   .launchpad-list a:hover {
     border-color: var(--accent);
-    transform: translateX(2px);
+    transform: translateY(-1px);
   }
 
   .launch-title {
-    font-size: 0.92rem;
+    font-size: 0.87rem;
     font-weight: 600;
+    line-height: 1.3;
     color: var(--ink);
   }
 
   .launch-cta {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 600;
     color: var(--accent);
     white-space: nowrap;
@@ -665,6 +671,12 @@ const quickLaunchMeta: Record<string, { emoji: string; action: string }> = {
 
     .showcase-body {
       padding: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .launchpad-list {
+      grid-template-columns: 1fr;
     }
   }
 </style>

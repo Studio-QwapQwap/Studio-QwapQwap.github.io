@@ -6,9 +6,9 @@ summary: '단발성 질의응답을 넘어 사용자의 일정·메모·작업 �
 category: 'web-service'
 status: 'planning'
 featured: false
-order: 9
+order: 13
 period: '2026 — 기획 · 설계'
-team: '개인 기획 · 스튜디오 쾁쾁'
+team: '개인 기획'
 roles:
   - '서비스 콘셉트 · 페르소나 구조 설계'
   - '개인화 메모리 · 워크플로우 기획'
@@ -52,4 +52,4 @@ monogram: 'MAB'
 
 ## 7. 시연 및 참고 링크
 
-- 현재 기획 단계(`Planning`)이며, 핵심 사업화 관련 세부 설계는 내부 문서에서 관리하고 있습니다.
+- 현재 기획 단계(`Planning`)이며, 세부 기능 설계와 프롬프트 구조는 내부 노트에서 정리 중입니다.

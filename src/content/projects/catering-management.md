@@ -6,9 +6,9 @@ summary: '출장 뷔페 현장의 중복 배정, 기물 누락, 정산 오류, �
 category: 'web-service'
 status: 'prototype'
 featured: false
-order: 7
+order: 8
 period: '2025 — 2026'
-team: '개인 기획 · 개발 · 스튜디오 쾁쾁'
+team: '개인 기획 · 개발'
 roles:
   - '현장 문제 분석 · 도메인 규칙 정의'
   - '프런트엔드 (React 19 / TypeScript)'
